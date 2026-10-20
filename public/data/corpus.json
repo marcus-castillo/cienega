@@ -1,0 +1,186 @@
+{
+  "_note": "Seed corpus. Every excerpt below is a short verbatim quote from a public agency page or news report, retrieved 2026-10-18. Run `npm run ingest` against full agency PDFs to replace or extend this corpus. The verification guardrail only accepts AI claims whose citation text appears inside one of these chunks.",
+  "documents": [
+    {
+      "id": "adeq-tiaa",
+      "title": "Superfund Site | Tucson International Airport Area",
+      "publisher": "Arizona Department of Environmental Quality (ADEQ)",
+      "url": "https://azdeq.gov/node/3654",
+      "accessed": "2026-10-18",
+      "excerpts": [
+        "The Tucson International Airport is located within the site.",
+        "trichloroethene (TCE), dichloroethene (DCE), chloroform and chromium.",
+        "above the EPA Health Advisory Level (HAL) of 70 nanograms per liter.",
+        "All municipal wells in the area that were contaminated with VOCs have been shut down.",
+        "If you are drinking water from a private well within the boundaries of the site, please contact the ADEQ Project Manager."
+      ]
+    },
+    {
+      "id": "adeq-tarp",
+      "title": "Superfund Site | Tucson Airport Remediation Project (TARP)",
+      "publisher": "Arizona Department of Environmental Quality (ADEQ)",
+      "url": "https://azdeq.gov/node/3652",
+      "accessed": "2026-10-18",
+      "excerpts": [
+        "The TARP groundwater plume extends from Los Reales Road northward to just past Irvington Road",
+        "Other contaminants in the groundwater include 1,4-dioxane and per- and polyfluoroalkyl substances (PFAS).",
+        "The TARP system extracts and treats groundwater at a rate of approximately 4,500 gallons per minute.",
+        "Recently Tucson Water installed ion exchange vessels for the removal of PFAS.",
+        "If you are drinking water from a private well within the boundaries of the site, we encourage you to test the well."
+      ]
+    },
+    {
+      "id": "adhs-pw13",
+      "title": "Health Consultation: 1,4-Dioxane in Private Well PW-13, Pima County",
+      "publisher": "Arizona Department of Health Services (ADHS), Dec. 1, 2014",
+      "url": "https://www.azdhs.gov/documents/preparedness/epidemiology-disease-control/environmental-toxicology/dioxane-pima-county-hc.pdf",
+      "accessed": "2026-10-18",
+      "excerpts": [
+        "The highest 1,4-Dioxane concentration measured at PW-13, 2.3 µg/L, was used for risk assessment.",
+        "The CREG has been exceeded consistently at PW-13, so a cancer risk analysis is necessary.",
+        "The CREG for 1,4-Dioxane is 0.35 µg/L, assuming a target risk level of",
+        "The estimated cancer risk did not exceed EPA's target risk range, and can be qualitatively characterized as very low.",
+        "ADHS recommends continuing to monitor levels of 1,4-dioxane in well PW-13 to ensure that"
+      ]
+    },
+    {
+      "id": "star-aang-pfas",
+      "title": "Extensive PFAS contamination found under Air National Guard base in Tucson",
+      "publisher": "Tony Davis, Arizona Daily Star (June 2019), republished by RT Specialty",
+      "url": "https://rtspecialty.com/ecp/extensive-pfas-contamination-found-under-air-national-guard-base-in-tucson/",
+      "accessed": "2026-10-18",
+      "excerpts": [
+        "nearly 70 times the EPA’s recommended health advisory level",
+        "Another monitoring well contained about 30 times the EPA health advisory level of 70 parts per trillion",
+        "the PFAS contamination is moving from the base to the northwest, toward city of Tucson drinking wells",
+        "the nearest city wells, lying 1.5 to 2.7 miles northwest of the base"
+      ]
+    },
+    {
+      "id": "adeq-ctpp",
+      "title": "ADEQ Announces Actions to Protect City of Tucson's Drinking Water Supply (Central Tucson PFAS Project)",
+      "publisher": "Arizona Department of Environmental Quality (ADEQ)",
+      "url": "https://www.azdeq.gov/press-releases/press-release-adeq-announces-actions-protect-city-tucson%E2%80%99s-drinking-water-supply",
+      "accessed": "2026-10-18",
+      "excerpts": [
+        "ADEQ has dedicated $3.3 million from its limited Water Quality Assurance Revolving Fund (WQARF)",
+        "Eighteen Tucson Water backup drinking water supply wells have been shut down due to PFAS",
+        "PFAS originating from Davis Monthan Air Force Base (DMAFB) as a priority threat",
+        "The CTPP Work Plan calls for installation of a network of up to 16 new groundwater monitoring wells.",
+        "continuing to receive drinking water that not only meets EPA’s HAL for PFAS"
+      ]
+    },
+    {
+      "id": "adeq-park-euclid",
+      "title": "WQARF Site | Park-Euclid",
+      "publisher": "Arizona Department of Environmental Quality (ADEQ)",
+      "url": "https://azdeq.gov/node/1013",
+      "accessed": "2026-10-18",
+      "excerpts": [
+        "approximately bounded by 8th Street to the north, 14th Street to the south",
+        "Tetrachloroethene (PCE), trichloroethene (TCE, cis-1,2-dichloroethene (cis-1,2-DCE)",
+        "The selected remedy is soil vapor extraction (SVE) for soil and monitored natural attenuation (MNA) for groundwater.",
+        "have not had your well tested, please contact ADEQ."
+      ]
+    },
+    {
+      "id": "adeq-7th-arizona",
+      "title": "Public Notice | 7th Street and Arizona Avenue WQARF Site PRAP Addendum",
+      "publisher": "Arizona Department of Environmental Quality (ADEQ)",
+      "url": "https://azdeq.gov/public-notice-7th-street-and-arizona-avenue-wqarf-site-prap-addendum",
+      "accessed": "2026-10-18",
+      "excerpts": [
+        "bounded approximately by Speedway Boulevard to the north, the Union Pacific Railroad to the south",
+        "tetrachloroethene (PCE), trichloroethene (TCE) and cis-1,2-dichlororethene",
+        "90-Day Public Comment Period",
+        "Dates: Feb. 10, 2020 - May 11, 2020"
+      ]
+    },
+    {
+      "id": "adeq-broadway-pantano",
+      "title": "Public Notice | Broadway-Pantano WQARF PRAP Available",
+      "publisher": "Arizona Department of Environmental Quality (ADEQ)",
+      "url": "https://azdeq.gov/node/6120",
+      "accessed": "2026-10-18",
+      "excerpts": [
+        "bounded approximately by Speedway Boulevard to the north, 22nd Street to the south",
+        "Contaminants of concern at the site are tetrachloethene, trichloroethene, arsenic, cadmium and lead.",
+        "Dates: June 10, 2019 – Sept. 9, 2019"
+      ]
+    },
+    {
+      "id": "adeq-miracle-mile",
+      "title": "Public Notice | Miracle Mile WQARF Site PRAP Available",
+      "publisher": "Arizona Department of Environmental Quality (ADEQ)",
+      "url": "https://azdeq.gov/node/7149",
+      "accessed": "2026-10-18",
+      "excerpts": [
+        "The site is bounded approximately by Curtis Road to the north",
+        "Contaminants of concern at the site are trichloroethene (TCE), chromium, and hexavalent chromium.",
+        "Dates: June 2, 2020 – Aug. 31, 2020"
+      ]
+    },
+    {
+      "id": "aac-r18-16-410",
+      "title": "Ariz. Admin. Code § R18-16-410 — Record of Decision",
+      "publisher": "Arizona Administrative Code (via Cornell LII)",
+      "url": "https://www.law.cornell.edu/regulations/arizona/Ariz-Admin-Code-SS-R18-16-410",
+      "accessed": "2026-10-18",
+      "excerpts": [
+        "A comprehensive responsiveness summary regarding all comments received on the proposed remedial action plan."
+      ]
+    },
+    {
+      "id": "adeq-shannon",
+      "title": "WQARF Site | Shannon Road/El Camino del Cerro",
+      "publisher": "Arizona Department of Environmental Quality (ADEQ)",
+      "url": "https://azdeq.gov/shannon-elcaminodelcerro",
+      "accessed": "2026-10-18",
+      "excerpts": [
+        "bounded by West Orange Grove Road to the north, West El Camino del Cerro Road to the South",
+        "Tetrachloroethene (PCE), trichloroethene (TCE) and cis-1,2-dichloroethene (cis-1,2-DCE)",
+        "ADEQ is currently drafting a Record of Decision for the site.",
+        "If you own a private well, live in or near the site boundaries, and have not had your well tested"
+      ]
+    },
+    {
+      "id": "adeq-silverbell",
+      "title": "WQARF Site | Silverbell Landfill",
+      "publisher": "Arizona Department of Environmental Quality (ADEQ)",
+      "url": "https://azdeq.gov/silverbell-landfill",
+      "accessed": "2026-10-18",
+      "excerpts": [
+        "The Silverbell Golf Course at 3200 N. Silverbell Road in northwest Tucson.",
+        "Tetrachloroethene (PCE), trichloroethene (TCE), cis-1,2-dichloroethene (cis-1,2-DCE) and vinyl chloride",
+        "The Groundwater Extraction and Treatment System (GETS) began full-time operation in April 2020.",
+        "If you own a private well, live in or near the site boundaries, and have not had your well tested, please contact ADEQ."
+      ]
+    },
+    {
+      "id": "adeq-los-reales",
+      "title": "WQARF Site | Los Reales Landfill",
+      "publisher": "Arizona Department of Environmental Quality (ADEQ)",
+      "url": "https://azdeq.gov/los-reales-landfill",
+      "accessed": "2026-10-18",
+      "excerpts": [
+        "An active municipal solid waste landfill (approximately 283-acre waste footprint) in southeast Tucson",
+        "Tetrachloroethene (PCE) and trichloroethene (TCE)",
+        "COT has continued operations of the PTR system onsite.",
+        "please contact City of Tucson Environmental Services at 520-791-3175"
+      ]
+    },
+    {
+      "id": "adeq-stone-grant",
+      "title": "WQARF Site | Stone Avenue and Grant Road",
+      "publisher": "Arizona Department of Environmental Quality (ADEQ)",
+      "url": "https://azdeq.gov/stone-grant",
+      "accessed": "2026-10-18",
+      "excerpts": [
+        "The updated Site boundaries as of February 2026 include West Jacinto Street to the north,",
+        "Tetrachloroethene (PCE) in soil",
+        "The Final Remedy has been implemented at the Site.",
+        "If you own a private well, live in or near the site boundaries, and have not had your well tested, please contact ADEQ."
+      ]
+    }
+  ]
+}

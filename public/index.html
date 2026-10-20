@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+</head>
+<body>
+<!--PAGE-START-->
+<title>Cienega</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Open-source, bilingual groundwater information and civic comment tools for Tucson, Arizona.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+<link rel="stylesheet" href="vendor/maplibre-gl.css">
+<link rel="stylesheet" href="css/app.css">
+
+<header class="bar">
+  <div class="bar-in">
+    <a class="brand" href="#home" data-nav="home">Cienega</a>
+    <nav class="nav" aria-label="Main">
+      <a href="#data" data-nav="data" data-i="navData"></a>
+      <a href="#say" data-nav="say" data-i="navSay"></a>
+      <a href="#how" data-nav="how" data-i="navHow"></a>
+      <a href="#sources" data-nav="sources" data-i="navSources"></a>
+    </nav>
+    <div class="bar-right">
+      <div class="lang" role="group" aria-label="Language / Idioma">
+        <button id="lang-en" aria-pressed="true">EN</button>
+        <button id="lang-es" aria-pressed="false">ES</button>
+      </div>
+      <a class="bar-cta" href="#check" data-nav="check" data-i="navCheck"></a>
+    </div>
+  </div>
+</header>
+
+<div id="loading" class="loading"><span data-i="loading"></span> <span id="load-pct" class="mono"></span></div>
+
+    <section class="hero-dark" id="home-hero" aria-labelledby="hero-title">
+      <div class="hd-waves" id="hd-waves"></div>
+      <div class="hd-inner">
+        <h1 class="hd-title" id="hero-title" data-i="hdTitle"></h1>
+        <p class="hd-sub" data-i="hdSub"></p>
+        <button type="button" class="hd-cta" id="intro-cue"><svg viewBox="0 0 24 24" class="arr-2" aria-hidden="true"><path d="M16.1716 10.9999L10.8076 5.63589L12.2218 4.22168L20 11.9999L12.2218 19.778L10.8076 18.3638L16.1716 12.9999H4V10.9999H16.1716Z"></path></svg><span class="text" data-i="introCue"></span><span class="circle" aria-hidden="true"></span><svg viewBox="0 0 24 24" class="arr-1" aria-hidden="true"><path d="M16.1716 10.9999L10.8076 5.63589L12.2218 4.22168L20 11.9999L12.2218 19.778L10.8076 18.3638L16.1716 12.9999H4V10.9999H16.1716Z"></path></svg></button>
+      </div>
+      <div class="hd-sources">
+        <span class="hd-label" data-i="hdSourcesLabel"></span>
+        <span class="src-name">Pima County GIS</span>
+        <span class="src-name">ADEQ</span>
+        <span class="src-name">U.S. EPA</span>
+        <span class="src-name">USGS</span>
+        <span class="src-name">Arizona DWR</span>
+        <span class="src-name">City of Tucson</span>
+      </div>
+    </section>
+
+<main class="wrap">
+  <!-- HOME -->
+  <section id="v-home" class="view">
+    <div class="hero" id="know">
+      <div class="hero-text">
+        <p class="eyebrow" data-i="heroEyebrow"></p>
+        <h2 class="know-title" data-i="heroTitle"></h2>
+        <p class="lede" data-i="heroBody"></p>
+        <form class="search" id="home-search" autocomplete="off">
+          <label class="sr" for="home-addr" data-i="searchLabel"></label>
+          <input id="home-addr" type="text" spellcheck="false">
+          <button class="btn primary" type="submit" data-i="heroCta"></button>
+        </form>
+        <p class="small muted"><a href="#data" data-nav="data" data-i="heroSecondary"></a></p>
+      </div>
+      <div class="hero-map">
+        <div id="home-map-slot" class="map-slot"></div>
+        <p class="caption"><strong data-i="landingMapTitle"></strong> <span data-i="landingMapBody"></span></p>
+      </div>
+    </div>
+
+    <section class="block">
+      <h2 class="h-small" data-i="statsTitle"></h2>
+      <dl class="stats" id="stats"></dl>
+    </section>
+
+    <section class="places" aria-labelledby="places-title">
+      <div class="places-head">
+        <h2 id="places-title" data-i="placesTitle"></h2>
+        <p data-i="placesBody"></p>
+      </div>
+      <div class="places-grid" id="places-grid"></div>
+    </section>
+
+    <section class="block three">
+      <div><h3 data-i="f1Title"></h3><p data-i="f1Body"></p></div>
+      <div><h3 data-i="f2Title"></h3><p data-i="f2Body"></p></div>
+      <div><h3 data-i="f3Title"></h3><p data-i="f3Body"></p></div>
+    </section>
+
+    <section class="block split">
+      <h2 data-i="privacyTitle"></h2>
+      <p data-i="privacyBody"></p>
+    </section>
+  </section>
+
+  <!-- CHECK -->
+  <section id="v-check" class="view" hidden>
+    <form class="search wide" id="check-search" autocomplete="off">
+      <label for="addr" data-i="searchLabel"></label>
+      <div class="row">
+        <input id="addr" type="text" list="addr-suggest" spellcheck="false">
+        <datalist id="addr-suggest"></datalist>
+        <button class="btn primary" type="submit" data-i="search"></button>
+      </div>
+      <div class="chips" id="chips"></div>
+      <p class="error" id="search-error" hidden data-i="notFound"></p>
+    </form>
+
+    <div class="check-grid">
+      <div class="check-map">
+        <div id="check-map-slot" class="map-slot tall"></div>
+        <div class="legend" id="legend"></div>
+      </div>
+      <aside class="side" aria-live="polite">
+        <p class="eyebrow" id="matched"></p>
+        <p class="small muted" data-i="privacyLine"></p>
+        <h2 data-i="nearTitle"></h2>
+        <ul class="sites" id="nearby"></ul>
+        <div class="answer" id="answer"></div>
+      </aside>
+    </div>
+
+    <section class="report" id="report" aria-labelledby="report-title">
+      <div class="report-waves" id="report-waves" aria-hidden="true"></div>
+      <div class="head">
+        <div>
+          <p class="eyebrow" data-i-report="eyebrow"></p>
+          <h2 id="report-title" data-i-report="title"></h2>
+          <p class="small muted" data-i-report="note"></p>
+        </div>
+        <div class="report-actions">
+          <span class="report-status small" id="report-status" aria-live="polite"></span>
+          <button type="button" class="hd-cta report-btn" id="report-ai" hidden><svg viewBox="0 0 24 24" class="arr-2" aria-hidden="true"><path d="M16.1716 10.9999L10.8076 5.63589L12.2218 4.22168L20 11.9999L12.2218 19.778L10.8076 18.3638L16.1716 12.9999H4V10.9999H16.1716Z"></path></svg><span class="text"></span><span class="circle" aria-hidden="true"></span><svg viewBox="0 0 24 24" class="arr-1" aria-hidden="true"><path d="M16.1716 10.9999L10.8076 5.63589L12.2218 4.22168L20 11.9999L12.2218 19.778L10.8076 18.3638L16.1716 12.9999H4V10.9999H16.1716Z"></path></svg></button>
+        </div>
+      </div>
+      <div class="report-body" id="report-body" hidden></div>
+      <h3 class="report-refs-h" id="report-refs-h" data-i-report="sources" hidden></h3>
+      <ol class="report-refs" id="report-refs"></ol>
+      <details class="log" id="report-log" hidden>
+        <summary data-i-report="removedT"></summary>
+        <div id="report-removed"></div>
+      </details>
+    </section>
+
+    <section class="block" id="summary-block">
+      <div class="head">
+        <div><h2 data-i="summaryTitle"></h2><p class="small muted" data-i="summaryNote"></p></div>
+        <div class="tally mono" id="tally"></div>
+      </div>
+      <div id="claims"></div>
+      <details class="log">
+        <summary data-i="logTitle"></summary>
+        <p class="small muted" data-i="logIntro"></p>
+        <div id="rejected"></div>
+      </details>
+    </section>
+
+    <section class="block">
+      <h2 data-i="numbersTitle"></h2>
+      <dl class="stats compact" id="near-stats"></dl>
+    </section>
+
+    <section class="block two">
+      <div>
+        <h2 data-i="dwTitle"></h2>
+        <p class="small muted" data-i="dwBody"></p>
+        <div id="dw"></div>
+      </div>
+      <div>
+        <h2 data-i="violationsTitle"></h2>
+        <div id="viol"></div>
+      </div>
+    </section>
+
+    <section class="block">
+      <h2 data-i="groundTitle"></h2>
+      <p class="small muted" data-i="groundBody"></p>
+      <div class="table-wrap"><table id="ground"></table></div>
+    </section>
+
+    <section class="block two">
+      <div><h2 data-i="levelsTitle"></h2><div class="table-wrap"><table id="levels"></table></div></div>
+      <div><h2 data-i="benchTitle"></h2><div class="table-wrap"><table id="bench"></table></div></div>
+    </section>
+  </section>
+
+  <!-- DATA -->
+  <section id="v-data" class="view" hidden>
+    <div class="data-band">
+      <div class="data-waves" id="data-waves" aria-hidden="true"></div>
+      <div class="data-band-in">
+        <p class="eyebrow" data-i="dataEyebrow"></p>
+        <h1 class="page-title data-title" data-i="dataTitle"></h1>
+        <p class="data-lede" data-i="dataBody"></p>
+      </div>
+      <div class="ds-tiles" role="tablist" id="data-tabs"></div>
+    </div>
+    <div class="data-book">
+      <div class="ds-intro" id="ds-intro"></div>
+      <div class="filters" id="data-filters"></div>
+      <div id="data-chart"></div>
+      <section class="fold" id="records-fold" data-open="false">
+        <button type="button" class="fold-h" aria-expanded="false"><span class="fold-t" id="ds-records-h"></span><span class="fold-n" id="data-count"></span><span class="fold-i" aria-hidden="true"></span></button>
+        <div class="fold-b"><div class="fold-in">
+      <div class="table-wrap"><table id="data-table" class="data"></table></div>
+      <div class="ds-more"><button type="button" class="hd-cta on-light" id="data-more" hidden><svg viewBox="0 0 24 24" class="arr-2" aria-hidden="true"><path d="M16.1716 10.9999L10.8076 5.63589L12.2218 4.22168L20 11.9999L12.2218 19.778L10.8076 18.3638L16.1716 12.9999H4V10.9999H16.1716Z"></path></svg><span class="text" data-i="more"></span><span class="circle" aria-hidden="true"></span><svg viewBox="0 0 24 24" class="arr-1" aria-hidden="true"><path d="M16.1716 10.9999L10.8076 5.63589L12.2218 4.22168L20 11.9999L12.2218 19.778L10.8076 18.3638L16.1716 12.9999H4V10.9999H16.1716Z"></path></svg></button></div>
+        </div></div>
+      </section>
+    </div>
+  </section>
+
+  <!-- SAY SOMETHING -->
+  <section id="v-say" class="view" hidden>
+    <div class="say-band">
+      <div class="say-waves" id="say-waves" aria-hidden="true"></div>
+      <div class="say-band-in">
+        <p class="eyebrow" data-i="sayEyebrow"></p>
+        <h1 class="page-title say-title" data-i="sayTitle"></h1>
+        <p class="say-lede" id="say-lede"></p>
+        <ol class="say-how" id="say-how"></ol>
+        <button type="button" class="hd-cta " id="say-start"><svg viewBox="0 0 24 24" class="arr-2" aria-hidden="true"><path d="M16.1716 10.9999L10.8076 5.63589L12.2218 4.22168L20 11.9999L12.2218 19.778L10.8076 18.3638L16.1716 12.9999H4V10.9999H16.1716Z"></path></svg><span class="text"></span><span class="circle" aria-hidden="true"></span><svg viewBox="0 0 24 24" class="arr-1" aria-hidden="true"><path d="M16.1716 10.9999L10.8076 5.63589L12.2218 4.22168L20 11.9999L12.2218 19.778L10.8076 18.3638L16.1716 12.9999H4V10.9999H16.1716Z"></path></svg></button>
+        <p class="say-why" id="say-why"></p>
+      </div>
+    </div>
+
+    <div class="wiz" id="wiz">
+      <ol class="wiz-steps" id="wiz-steps" aria-label="Steps"></ol>
+      <div class="wiz-card">
+        <div class="wiz-pane" id="wiz-pane" aria-live="polite"></div>
+        <div class="wiz-nav">
+          <button type="button" class="wiz-back" id="wiz-back"></button>
+          <span class="wiz-hint" id="wiz-hint"></span>
+          <button type="button" class="hd-cta on-light" id="wiz-next"><svg viewBox="0 0 24 24" class="arr-2" aria-hidden="true"><path d="M16.1716 10.9999L10.8076 5.63589L12.2218 4.22168L20 11.9999L12.2218 19.778L10.8076 18.3638L16.1716 12.9999H4V10.9999H16.1716Z"></path></svg><span class="text"></span><span class="circle" aria-hidden="true"></span><svg viewBox="0 0 24 24" class="arr-1" aria-hidden="true"><path d="M16.1716 10.9999L10.8076 5.63589L12.2218 4.22168L20 11.9999L12.2218 19.778L10.8076 18.3638L16.1716 12.9999H4V10.9999H16.1716Z"></path></svg></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section id="v-how" class="view" hidden>
+    <div class="how-band">
+      <div class="how-waves" id="how-waves" aria-hidden="true"></div>
+      <div class="how-band-in">
+        <p class="eyebrow" data-i="howEyebrow"></p>
+        <h1 class="page-title how-title" data-i="howTitle"></h1>
+        <p class="how-lede" data-i="howLede"></p>
+        <ol class="how-flow" id="how-flow">
+          <li><button type="button" data-ch="0"><span class="k">01</span><span data-i="stage1"></span></button></li>
+          <li><button type="button" data-ch="0"><span class="k">02</span><span data-i="stage2"></span></button></li>
+          <li><button type="button" data-ch="0"><span class="k">03</span><span data-i="stage3"></span></button></li>
+          <li><button type="button" data-ch="1"><span class="k">04</span><span data-i="stage4"></span></button></li>
+          <li><button type="button" data-ch="1"><span class="k">05</span><span data-i="stage5"></span></button></li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="how-book" id="how-book">
+      <nav class="how-nav" aria-label="Chapters">
+        <button type="button" data-ch="0" aria-current="true"><span class="k">01</span><span data-i="ch1"></span></button>
+        <button type="button" data-ch="1"><span class="k">02</span><span data-i="ch2"></span></button>
+        <button type="button" data-ch="2"><span class="k">03</span><span data-i="ch3"></span></button>
+        <button type="button" data-ch="3"><span class="k">04</span><span data-i="ch4"></span></button>
+      </nav>
+      <div class="how-pages">
+        <article class="how-page" data-page="0">
+          <p class="how-count">01 / 04</p>
+          <h2 data-i="ch1Title"></h2>
+          <p class="how-sub" data-i="ch1Body"></p>
+          <div class="diagram" id="arch"></div>
+          <dl class="how-stats" id="how-stats"></dl>
+        </article>
+        <article class="how-page" data-page="1" hidden>
+          <p class="how-count">02 / 04</p>
+          <h2 data-i="guardTitle"></h2>
+          <p class="how-sub" data-i="guardBody"></p>
+          <ol class="rules">
+            <li><span class="k">A</span><div><strong data-i="rule1"></strong><p data-i="rule1b"></p></div></li>
+            <li><span class="k">B</span><div><strong data-i="rule2"></strong><p data-i="rule2b"></p></div></li>
+            <li><span class="k">C</span><div><strong data-i="rule3"></strong><p data-i="rule3b"></p></div></li>
+          </ol>
+          <details class="code-wrap"><summary data-i="readCode"></summary><pre class="code" id="code"></pre></details>
+        </article>
+        <article class="how-page" data-page="2" hidden>
+          <p class="how-count">03 / 04</p>
+          <h2 data-i="playTitle"></h2>
+          <p class="how-sub" data-i="playBody"></p>
+          <div class="seg how-ex" role="group">
+            <button type="button" id="p-ex1" data-i="ex1"></button>
+            <button type="button" id="p-ex2" data-i="ex2"></button>
+            <button type="button" id="p-ex3" data-i="ex3"></button>
+          </div>
+          <div class="ff-grid one">
+            <label class="ff"><span class="ff-l" data-i="playClaim"></span><input id="p-claim" type="text"></label>
+            <label class="ff"><span class="ff-l" data-i="playCite"></span><textarea id="p-cite" rows="3"></textarea></label>
+          </div>
+          <div class="play-run"><button type="button" class="hd-cta on-light" id="p-run"><svg viewBox="0 0 24 24" class="arr-2" aria-hidden="true"><path d="M16.1716 10.9999L10.8076 5.63589L12.2218 4.22168L20 11.9999L12.2218 19.778L10.8076 18.3638L16.1716 12.9999H4V10.9999H16.1716Z"></path></svg><span class="text" data-i="playRun"></span><span class="circle" aria-hidden="true"></span><svg viewBox="0 0 24 24" class="arr-1" aria-hidden="true"><path d="M16.1716 10.9999L10.8076 5.63589L12.2218 4.22168L20 11.9999L12.2218 19.778L10.8076 18.3638L16.1716 12.9999H4V10.9999H16.1716Z"></path></svg></button></div>
+          <div id="p-out" aria-live="polite"></div>
+        </article>
+        <article class="how-page" data-page="3" hidden>
+          <p class="how-count">04 / 04</p>
+          <h2 data-i="privTitle"></h2>
+          <p class="how-sub" data-i="privNote"></p>
+          <div class="pay-grid">
+            <div class="pay light"><p class="eyebrow" data-i="privStays"></p><pre class="payload" id="pay-local"></pre></div>
+            <div class="pay dark"><p class="eyebrow" data-i="privSent"></p><pre class="payload" id="pay-sent"></pre></div>
+          </div>
+        </article>
+        <div class="how-foot">
+          <button type="button" class="wiz-back" id="how-prev"></button>
+          <button type="button" class="how-next" id="how-next"></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOURCES -->
+  <section id="v-sources" class="view" hidden>
+    <div class="data-band src-band">
+      <div class="data-waves" id="src-waves" aria-hidden="true"></div>
+      <div class="data-band-in">
+        <p class="eyebrow" data-i="sourcesEyebrow"></p>
+        <h1 class="page-title data-title" data-i="sourcesTitle"></h1>
+        <p class="data-lede" data-i="sourcesBody"></p>
+      </div>
+      <div class="ds-tiles four" id="src-tiles"></div>
+    </div>
+    <div class="data-book">
+      <div id="src-charts"></div>
+      <section class="fold" id="fold-datasets" data-open="true">
+        <button type="button" class="fold-h" aria-expanded="true"><span class="fold-t" data-i="datasets"></span><span class="fold-n" id="src-n-datasets"></span><span class="fold-i" aria-hidden="true"></span></button>
+        <div class="fold-b"><div class="fold-in">
+          <div class="table-wrap"><table id="src-datasets" class="data"></table></div>
+        </div></div>
+      </section>
+      <section class="fold" id="fold-docs" data-open="false">
+        <button type="button" class="fold-h" aria-expanded="false"><span class="fold-t" data-i="documents"></span><span class="fold-n" id="src-n-docs"></span><span class="fold-i" aria-hidden="true"></span></button>
+        <div class="fold-b"><div class="fold-in">
+          <div class="table-wrap"><table id="src-docs" class="data"></table></div>
+        </div></div>
+      </section>
+      <section class="fold" id="fold-notes" data-open="false">
+        <button type="button" class="fold-h" aria-expanded="false"><span class="fold-t" data-i="notes"></span><span class="fold-n" id="src-n-notes"></span><span class="fold-i" aria-hidden="true"></span></button>
+        <div class="fold-b"><div class="fold-in">
+          <ul class="notes" id="src-notes"></ul>
+        </div></div>
+      </section>
+    </div>
+  </section>
+</main>
+
+<footer class="foot"><div class="wrap"><p data-i="footer"></p></div></footer>
+
+<div id="map-host" hidden><div id="map" class="map"></div></div>
+
+<script src="vendor/maplibre-gl-csp.js"></script>
+<script type="module" src="js/app.js"></script>
+<!--PAGE-END-->
+</body>
+</html>

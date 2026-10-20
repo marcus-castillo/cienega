@@ -1,0 +1,796 @@
+{
+ "facts": {
+  "tiaa-1": {
+   "id": "tiaa-1",
+   "kind": "status",
+   "sourceId": "adeq-tiaa",
+   "quote": "The Tucson International Airport is located within the site.",
+   "en": "This is a federal Superfund cleanup site. Tucson International Airport sits inside it.",
+   "es": "Este es un sitio federal de limpieza Superfund. El Aeropuerto Internacional de Tucson está dentro del sitio."
+  },
+  "tiaa-2": {
+   "id": "tiaa-2",
+   "kind": "status",
+   "sourceId": "adeq-tiaa",
+   "quote": "trichloroethene (TCE), dichloroethene (DCE), chloroform and chromium",
+   "en": "The main chemicals of concern in the groundwater are TCE, DCE, chloroform, and chromium.",
+   "es": "Los principales químicos de preocupación en el agua subterránea son TCE, DCE, cloroformo y cromo."
+  },
+  "tiaa-3": {
+   "id": "tiaa-3",
+   "kind": "health",
+   "sourceId": "adeq-tiaa",
+   "quote": "All municipal wells in the area that were contaminated with VOCs have been shut down.",
+   "en": "Every city well here that was polluted with industrial solvents (VOCs) has been shut down.",
+   "es": "Todos los pozos de la ciudad en esta zona que estaban contaminados con solventes industriales (VOC) han sido cerrados."
+  },
+  "tiaa-4": {
+   "id": "tiaa-4",
+   "kind": "status",
+   "sourceId": "adeq-tiaa",
+   "quote": "above the EPA Health Advisory Level (HAL) of 70 nanograms per liter",
+   "en": "PFAS (\"forever chemicals\") have been found in groundwater above the EPA's former health advisory level of 70 nanograms per liter.",
+   "es": "Se han encontrado PFAS (\"químicos eternos\") en el agua subterránea por encima del antiguo nivel de aviso de salud de la EPA de 70 nanogramos por litro."
+  },
+  "tiaa-7": {
+   "id": "tiaa-7",
+   "kind": "health",
+   "sourceId": "adhs-pw13",
+   "quote": "The highest 1,4-Dioxane concentration measured at PW-13, 2.3 µg/L, was used for risk assessment.",
+   "en": "A private drinking water well near the site (PW-13) measured 1,4-dioxane as high as 2.3 µg/L.",
+   "es": "Un pozo privado de agua potable cerca del sitio (PW-13) midió 1,4-dioxano hasta 2.3 µg/L."
+  },
+  "tiaa-8": {
+   "id": "tiaa-8",
+   "kind": "health",
+   "sourceId": "adhs-pw13",
+   "quote": "The estimated cancer risk did not exceed EPA's target risk range, and can be qualitatively characterized as very low.",
+   "en": "State health officials rated the cancer risk from that well as very low.",
+   "es": "Los funcionarios de salud del estado calificaron el riesgo de cáncer de ese pozo como muy bajo."
+  },
+  "tiaa-9": {
+   "id": "tiaa-9",
+   "kind": "action",
+   "sourceId": "adeq-tiaa",
+   "quote": "If you are drinking water from a private well within the boundaries of the site, please contact the ADEQ Project Manager.",
+   "en": "If you drink water from a private well inside this site, contact the ADEQ Project Manager.",
+   "es": "Si toma agua de un pozo privado dentro de este sitio, comuníquese con el Gerente de Proyecto de ADEQ."
+  },
+  "tiaa-h1": {
+   "id": "tiaa-h1",
+   "kind": "status",
+   "sourceId": "epa-tiaa-reuse-2016",
+   "quote": "The site includes the TIA, part of the Tohono O'odham Indian Reservation (San Xavier District), residential areas of Tucson and South Tucson",
+   "en": "The Superfund site covers the airport, part of the Tohono O'odham Nation's San Xavier District, and homes in Tucson and South Tucson.",
+   "es": "El sitio Superfund abarca el aeropuerto, parte del Distrito San Xavier de la Nación Tohono O'odham y viviendas en Tucson y South Tucson."
+  },
+  "tiaa-h2": {
+   "id": "tiaa-h2",
+   "kind": "status",
+   "sourceId": "epa-tiaa-reuse-2016",
+   "quote": "In the early 1950s, the City of Tucson detected groundwater contamination in a municipal supply well near AFP44.",
+   "en": "Tucson first found polluted groundwater in a city well near Air Force Plant 44 in the early 1950s.",
+   "es": "Tucson encontró por primera vez agua subterránea contaminada en un pozo de la ciudad cerca de la Planta 44 de la Fuerza Aérea a principios de los años 1950."
+  },
+  "tiaa-h3": {
+   "id": "tiaa-h3",
+   "kind": "status",
+   "sourceId": "epa-tiaa-reuse-2016",
+   "quote": "EPA began groundwater sampling with the City of Tucson in 1981, finding unsafe levels of trichloroethylene (TCE) in several municipal water wells.",
+   "en": "In 1981, EPA and the City of Tucson found unsafe levels of TCE in several city drinking water wells.",
+   "es": "En 1981, la EPA y la Ciudad de Tucson encontraron niveles peligrosos de TCE en varios pozos de agua potable de la ciudad."
+  },
+  "tiaa-h4": {
+   "id": "tiaa-h4",
+   "kind": "health",
+   "sourceId": "epa-tiaa-rod-1997",
+   "quote": "Starting in 1981, the City of Tucson closed the contaminated wells to ensure that water served to the public would meet drinking water standards.",
+   "en": "Starting in 1981, the city closed the contaminated wells so that the water served to the public would meet drinking water standards.",
+   "es": "A partir de 1981, la ciudad cerró los pozos contaminados para que el agua servida al público cumpliera con las normas de agua potable."
+  },
+  "tiaa-h5": {
+   "id": "tiaa-h5",
+   "kind": "status",
+   "sourceId": "epa-tiaa-rod-1997",
+   "quote": "The area of the plume was approximately 4 miles long and 3,000 feet wide.",
+   "en": "At the time, the underground plume of polluted water was about 4 miles long and 3,000 feet wide.",
+   "es": "En ese momento, la pluma subterránea de agua contaminada medía unas 4 millas de largo y 3,000 pies de ancho."
+  },
+  "tiaa-h6": {
+   "id": "tiaa-h6",
+   "kind": "health",
+   "sourceId": "epa-tiaa-fyr2",
+   "quote": "numerous production wells and private wells located within the vicinity of the Site contained groundwater that exceeded the TCE maximum contaminant level (MCL) of 5 micrograms per liter",
+   "en": "Early testing found many supply wells and private wells near the site above the TCE drinking water limit of 5 micrograms per liter.",
+   "es": "Las primeras pruebas encontraron muchos pozos de suministro y pozos privados cerca del sitio por encima del límite de TCE para agua potable de 5 microgramos por litro."
+  },
+  "tiaa-h7": {
+   "id": "tiaa-h7",
+   "kind": "status",
+   "sourceId": "epa-tiaa-reuse-2016",
+   "quote": "Over the last 30 years, EPA has treated more than 6.6 billion gallons of groundwater and removed 130,000 pounds of volatile organic compounds (VOCs)",
+   "en": "Over 30 years, cleanup has treated more than 6.6 billion gallons of groundwater and removed 130,000 pounds of solvents (VOCs).",
+   "es": "En 30 años, la limpieza ha tratado más de 6.6 mil millones de galones de agua subterránea y eliminado 130,000 libras de solventes (VOC)."
+  },
+  "tiaa-h8": {
+   "id": "tiaa-h8",
+   "kind": "status",
+   "sourceId": "epa-tiaa-reuse-2016",
+   "quote": "Treated groundwater provides approximately 6.3 million gallons of clean water to the City of Tucson per day.",
+   "en": "Treated groundwater gives Tucson about 6.3 million gallons of clean water every day.",
+   "es": "El agua subterránea tratada le da a Tucson unos 6.3 millones de galones de agua limpia cada día."
+  },
+  "tiaa-h9": {
+   "id": "tiaa-h9",
+   "kind": "status",
+   "sourceId": "epa-tiaa-fyr2",
+   "quote": "from the initial operation of the groundwater extraction and treatment plant in 1986, overall, the VOC plume is decreasing in width and in length.",
+   "en": "Since pumping and treatment began in 1986, the solvent plume has been shrinking in width and length.",
+   "es": "Desde que comenzó el bombeo y tratamiento en 1986, la pluma de solventes se ha ido reduciendo en ancho y largo."
+  },
+  "tarp-1": {
+   "id": "tarp-1",
+   "kind": "status",
+   "sourceId": "adeq-tarp",
+   "quote": "The TARP groundwater plume extends from Los Reales Road northward to just past Irvington Road",
+   "en": "This underground plume of polluted water stretches from Los Reales Road north to just past Irvington Road.",
+   "es": "Esta pluma subterránea de agua contaminada se extiende desde Los Reales Road hacia el norte hasta pasar Irvington Road."
+  },
+  "tarp-2": {
+   "id": "tarp-2",
+   "kind": "status",
+   "sourceId": "adeq-tarp",
+   "quote": "Other contaminants in the groundwater include 1,4-dioxane and per- and polyfluoroalkyl substances (PFAS).",
+   "en": "Besides TCE, the groundwater also contains 1,4-dioxane and PFAS.",
+   "es": "Además del TCE, el agua subterránea también contiene 1,4-dioxano y PFAS."
+  },
+  "tarp-3": {
+   "id": "tarp-3",
+   "kind": "status",
+   "sourceId": "adeq-tarp",
+   "quote": "The TARP system extracts and treats groundwater at a rate of approximately 4,500 gallons per minute.",
+   "en": "A treatment system pumps out and cleans about 4,500 gallons of groundwater every minute.",
+   "es": "Un sistema de tratamiento extrae y limpia unos 4,500 galones de agua subterránea por minuto."
+  },
+  "tarp-4": {
+   "id": "tarp-4",
+   "kind": "status",
+   "sourceId": "adeq-tarp",
+   "quote": "Recently Tucson Water installed ion exchange vessels for the removal of PFAS.",
+   "en": "Tucson Water recently added equipment (ion exchange) to remove PFAS.",
+   "es": "Tucson Water agregó recientemente equipo (intercambio iónico) para eliminar los PFAS."
+  },
+  "tarp-5": {
+   "id": "tarp-5",
+   "kind": "action",
+   "sourceId": "adeq-tarp",
+   "quote": "If you are drinking water from a private well within the boundaries of the site, we encourage you to test the well.",
+   "en": "If you drink from a private well inside this area, get your well tested.",
+   "es": "Si toma agua de un pozo privado dentro de esta área, haga analizar su pozo."
+  },
+  "tarp-r1": {
+   "id": "tarp-r1",
+   "kind": "health",
+   "sourceId": "epa-tiaa-irod-2023",
+   "quote": "Figure 4-3 shows the concentrations of TCE are between 5 μg/L and 80 μg/L in the area north of Los Reales Road.",
+   "en": "North of Los Reales Road, TCE in the groundwater measures between 5 and 80 µg/L.",
+   "es": "Al norte de Los Reales Road, el TCE en el agua subterránea mide entre 5 y 80 µg/L."
+  },
+  "tarp-r2": {
+   "id": "tarp-r2",
+   "kind": "status",
+   "sourceId": "epa-tiaa-irod-2023",
+   "quote": "proposed installation of a new remediation well south of Irvington Road and west of 12th Avenue in the portion of the plume with the highest current levels of chemical contamination.",
+   "en": "The most contaminated part of the plume today is south of Irvington Road and west of 12th Avenue, where a new cleanup well was proposed.",
+   "es": "La parte más contaminada de la pluma hoy está al sur de Irvington Road y al oeste de la Avenida 12, donde se propuso un nuevo pozo de limpieza."
+  },
+  "tarp-r3": {
+   "id": "tarp-r3",
+   "kind": "health",
+   "sourceId": "epa-tiaa-irod-2023",
+   "quote": "The UV-AOP system reduces 1,4-dioxane and TCE concentrations to non-detect at a detection limits of 0.10 µg/L and 0.5 µg/L",
+   "en": "The treatment plant lowers 1,4-dioxane and TCE to levels too low to detect (below 0.10 and 0.5 µg/L).",
+   "es": "La planta de tratamiento reduce el 1,4-dioxano y el TCE a niveles tan bajos que no se detectan (menos de 0.10 y 0.5 µg/L)."
+  },
+  "tarp-r4": {
+   "id": "tarp-r4",
+   "kind": "health",
+   "sourceId": "epa-tiaa-irod-2023",
+   "quote": "Results indicated that 1,4-dioxane concentration in served water was less than 0.35 µg/L.",
+   "en": "Tests showed 1,4-dioxane in the water served to customers was below 0.35 µg/L.",
+   "es": "Las pruebas mostraron que el 1,4-dioxano en el agua servida a los clientes estaba por debajo de 0.35 µg/L."
+  },
+  "tarp-r5": {
+   "id": "tarp-r5",
+   "kind": "health",
+   "sourceId": "epa-tiaa-irod-2023",
+   "quote": "The UFHHRA found potential risk due to 1,4-dioxane and TCE exposure exceeding the 1 in 10,000 excess lifetime cancer risk",
+   "en": "A risk study found that exposure to the 1,4-dioxane and TCE in this groundwater would exceed EPA's 1-in-10,000 lifetime cancer risk level.",
+   "es": "Un estudio de riesgo encontró que la exposición al 1,4-dioxano y al TCE en esta agua subterránea superaría el nivel de riesgo de cáncer de por vida de 1 en 10,000 de la EPA."
+  },
+  "tiaa-5": {
+   "id": "tiaa-5",
+   "kind": "health",
+   "sourceId": "star-aang-pfas",
+   "quote": "nearly 70 times the EPA’s recommended health advisory level",
+   "en": "One monitoring well at the Air National Guard base had PFAS at nearly 70 times the EPA's health advisory level.",
+   "es": "Un pozo de monitoreo en la base de la Guardia Nacional Aérea tenía PFAS a casi 70 veces el nivel de aviso de salud de la EPA."
+  },
+  "tiaa-6": {
+   "id": "tiaa-6",
+   "kind": "status",
+   "sourceId": "star-aang-pfas",
+   "quote": "the PFAS contamination is moving from the base to the northwest, toward city of Tucson drinking wells",
+   "en": "That PFAS is moving northwest from the base, toward City of Tucson drinking water wells.",
+   "es": "Esos PFAS se están moviendo hacia el noroeste desde la base, hacia los pozos de agua potable de la Ciudad de Tucson."
+  },
+  "aang-1": {
+   "id": "aang-1",
+   "kind": "health",
+   "sourceId": "star-aang-pfas",
+   "quote": "Another monitoring well contained about 30 times the EPA health advisory level of 70 parts per trillion",
+   "en": "A second monitoring well had about 30 times the EPA's former PFAS health advisory of 70 parts per trillion.",
+   "es": "Un segundo pozo de monitoreo tenía unas 30 veces el antiguo aviso de salud de la EPA para PFAS de 70 partes por billón."
+  },
+  "aang-2": {
+   "id": "aang-2",
+   "kind": "status",
+   "sourceId": "star-aang-pfas",
+   "quote": "the nearest city wells, lying 1.5 to 2.7 miles northwest of the base",
+   "en": "The nearest city wells are 1.5 to 2.7 miles northwest of the base.",
+   "es": "Los pozos de la ciudad más cercanos están a entre 1.5 y 2.7 millas al noroeste de la base."
+  },
+  "afp-1": {
+   "id": "afp-1",
+   "kind": "status",
+   "sourceId": "epa-tiaa-reuse-2016",
+   "quote": "At the AFP44 site, groundwater treatment began in 1987; the original system has since been replaced by one that uses AOP to address 1,4-dioxane.",
+   "en": "Groundwater treatment at Air Force Plant 44 began in 1987 and was later upgraded to remove 1,4-dioxane.",
+   "es": "El tratamiento del agua subterránea en la Planta 44 comenzó en 1987 y luego se mejoró para eliminar el 1,4-dioxano."
+  },
+  "afp-2": {
+   "id": "afp-2",
+   "kind": "status",
+   "sourceId": "epa-tiaa-irod-2023",
+   "quote": "The 1,4-dioxane groundwater plume extends from AFP44 to the TARP northern well field at concentrations greater than 3 μg/L",
+   "en": "A 1,4-dioxane plume above 3 µg/L stretches from Air Force Plant 44 north to the TARP well field.",
+   "es": "Una pluma de 1,4-dioxano por encima de 3 µg/L se extiende desde la Planta 44 hacia el norte hasta el campo de pozos TARP."
+  },
+  "ape-1": {
+   "id": "ape-1",
+   "kind": "health",
+   "sourceId": "epa-tiaa-irod-2023",
+   "quote": "In 2002, 1,4-dioxane was detected in the regional aquifer monitoring wells at the airport property site at concentrations up to approximately 12 µg/L.",
+   "en": "In 2002, monitoring wells at the airport property found 1,4-dioxane up to about 12 µg/L.",
+   "es": "En 2002, los pozos de monitoreo en la propiedad del aeropuerto encontraron 1,4-dioxano de hasta unos 12 µg/L."
+  },
+  "ctpp-1": {
+   "id": "ctpp-1",
+   "kind": "status",
+   "sourceId": "adeq-ctpp",
+   "quote": "Eighteen Tucson Water backup drinking water supply wells have been shut down due to PFAS",
+   "en": "Eighteen Tucson Water backup drinking water wells have been shut down because of PFAS.",
+   "es": "Dieciocho pozos de respaldo de agua potable de Tucson Water han sido cerrados por los PFAS."
+  },
+  "ctpp-2": {
+   "id": "ctpp-2",
+   "kind": "status",
+   "sourceId": "adeq-ctpp",
+   "quote": "PFAS originating from Davis Monthan Air Force Base (DMAFB) as a priority threat",
+   "en": "Tucson Water calls PFAS coming from Davis-Monthan Air Force Base a priority threat.",
+   "es": "Tucson Water considera que los PFAS que vienen de la Base Aérea Davis-Monthan son una amenaza prioritaria."
+  },
+  "ctpp-3": {
+   "id": "ctpp-3",
+   "kind": "status",
+   "sourceId": "adeq-ctpp",
+   "quote": "ADEQ has dedicated $3.3 million from its limited Water Quality Assurance Revolving Fund (WQARF)",
+   "en": "The state (ADEQ) set aside $3.3 million to protect these drinking water sources.",
+   "es": "El estado (ADEQ) destinó $3.3 millones para proteger estas fuentes de agua potable."
+  },
+  "ctpp-4": {
+   "id": "ctpp-4",
+   "kind": "health",
+   "sourceId": "adeq-ctpp",
+   "quote": "continuing to receive drinking water that not only meets EPA’s HAL for PFAS",
+   "en": "Tucson Water says the drinking water it delivers meets the EPA's PFAS health advisory.",
+   "es": "Tucson Water dice que el agua potable que entrega cumple con el aviso de salud de la EPA para PFAS."
+  },
+  "pe-1": {
+   "id": "pe-1",
+   "kind": "status",
+   "sourceId": "adeq-park-euclid",
+   "quote": "approximately bounded by 8th Street to the north, 14th Street to the south",
+   "en": "This state cleanup site runs roughly from 8th Street south to 14th Street.",
+   "es": "Este sitio estatal de limpieza va aproximadamente de la calle 8 hacia el sur hasta la calle 14."
+  },
+  "pe-2": {
+   "id": "pe-2",
+   "kind": "status",
+   "sourceId": "adeq-park-euclid",
+   "quote": "Tetrachloroethene (PCE), trichloroethene (TCE, cis-1,2-dichloroethene (cis-1,2-DCE)",
+   "en": "The chemicals of concern are dry-cleaning and degreasing solvents: PCE, TCE, and cis-1,2-DCE.",
+   "es": "Los químicos de preocupación son solventes de tintorería y desengrasado: PCE, TCE y cis-1,2-DCE."
+  },
+  "pe-3": {
+   "id": "pe-3",
+   "kind": "status",
+   "sourceId": "adeq-park-euclid",
+   "quote": "The selected remedy is soil vapor extraction (SVE) for soil and monitored natural attenuation (MNA) for groundwater.",
+   "en": "The cleanup plan vacuums chemical vapors out of the soil and tracks the groundwater as it naturally recovers.",
+   "es": "El plan de limpieza aspira los vapores químicos del suelo y vigila el agua subterránea mientras se recupera naturalmente."
+  },
+  "pe-4": {
+   "id": "pe-4",
+   "kind": "action",
+   "sourceId": "adeq-park-euclid",
+   "quote": "have not had your well tested, please contact ADEQ.",
+   "en": "If you have a private well nearby that has not been tested, contact ADEQ.",
+   "es": "Si tiene un pozo privado cercano que no ha sido analizado, comuníquese con ADEQ."
+  },
+  "sa-1": {
+   "id": "sa-1",
+   "kind": "status",
+   "sourceId": "adeq-7th-arizona",
+   "quote": "bounded approximately by Speedway Boulevard to the north, the Union Pacific Railroad to the south",
+   "en": "This site runs from Speedway Boulevard south to the Union Pacific railroad tracks.",
+   "es": "Este sitio va de Speedway Boulevard hacia el sur hasta las vías del tren Union Pacific."
+  },
+  "sa-2": {
+   "id": "sa-2",
+   "kind": "status",
+   "sourceId": "adeq-7th-arizona",
+   "quote": "tetrachloroethene (PCE), trichloroethene (TCE) and cis-1,2-dichlororethene",
+   "en": "The groundwater contains the solvents PCE, TCE, and cis-1,2-DCE.",
+   "es": "El agua subterránea contiene los solventes PCE, TCE y cis-1,2-DCE."
+  },
+  "sa-3": {
+   "id": "sa-3",
+   "kind": "civic",
+   "sourceId": "adeq-7th-arizona",
+   "quote": "Dates: Feb. 10, 2020 - May 11, 2020",
+   "en": "The public comment window on the cleanup plan ran from Feb. 10 to May 11, 2020.",
+   "es": "El periodo de comentarios públicos sobre el plan de limpieza fue del 10 de febrero al 11 de mayo de 2020."
+  },
+  "bp-1": {
+   "id": "bp-1",
+   "kind": "status",
+   "sourceId": "adeq-broadway-pantano",
+   "quote": "bounded approximately by Speedway Boulevard to the north, 22nd Street to the south",
+   "en": "This site runs from Speedway Boulevard south to 22nd Street.",
+   "es": "Este sitio va de Speedway Boulevard hacia el sur hasta la calle 22."
+  },
+  "bp-2": {
+   "id": "bp-2",
+   "kind": "status",
+   "sourceId": "adeq-broadway-pantano",
+   "quote": "Contaminants of concern at the site are tetrachloethene, trichloroethene, arsenic, cadmium and lead.",
+   "en": "The chemicals of concern are PCE, TCE, arsenic, cadmium, and lead.",
+   "es": "Los químicos de preocupación son PCE, TCE, arsénico, cadmio y plomo."
+  },
+  "bp-3": {
+   "id": "bp-3",
+   "kind": "civic",
+   "sourceId": "adeq-broadway-pantano",
+   "quote": "Dates: June 10, 2019 – Sept. 9, 2019",
+   "en": "The public comment window on the cleanup plan ran from June 10 to Sept. 9, 2019.",
+   "es": "El periodo de comentarios públicos sobre el plan de limpieza fue del 10 de junio al 9 de septiembre de 2019."
+  },
+  "mm-1": {
+   "id": "mm-1",
+   "kind": "status",
+   "sourceId": "adeq-miracle-mile",
+   "quote": "Contaminants of concern at the site are trichloroethene (TCE), chromium, and hexavalent chromium.",
+   "en": "The chemicals of concern are TCE, chromium, and hexavalent chromium.",
+   "es": "Los químicos de preocupación son TCE, cromo y cromo hexavalente."
+  },
+  "mm-2": {
+   "id": "mm-2",
+   "kind": "civic",
+   "sourceId": "adeq-miracle-mile",
+   "quote": "Dates: June 2, 2020 – Aug. 31, 2020",
+   "en": "The public comment window on the cleanup plan ran from June 2 to Aug. 31, 2020.",
+   "es": "El periodo de comentarios públicos sobre el plan de limpieza fue del 2 de junio al 31 de agosto de 2020."
+  },
+  "sh-1": {
+   "id": "sh-1",
+   "kind": "status",
+   "sourceId": "adeq-shannon",
+   "quote": "bounded by West Orange Grove Road to the north, West El Camino del Cerro Road to the South",
+   "en": "This state cleanup site runs from Orange Grove Road south to El Camino del Cerro Road.",
+   "es": "Este sitio estatal de limpieza va de Orange Grove Road hacia el sur hasta El Camino del Cerro Road."
+  },
+  "sh-2": {
+   "id": "sh-2",
+   "kind": "status",
+   "sourceId": "adeq-shannon",
+   "quote": "Tetrachloroethene (PCE), trichloroethene (TCE) and cis-1,2-dichloroethene (cis-1,2-DCE)",
+   "en": "The chemicals of concern are the solvents PCE, TCE, and cis-1,2-DCE.",
+   "es": "Los químicos de preocupación son los solventes PCE, TCE y cis-1,2-DCE."
+  },
+  "sh-3": {
+   "id": "sh-3",
+   "kind": "civic",
+   "sourceId": "adeq-shannon",
+   "quote": "ADEQ is currently drafting a Record of Decision for the site.",
+   "en": "ADEQ is drafting the final cleanup decision (Record of Decision) for this site.",
+   "es": "ADEQ está redactando la decisión final de limpieza (Registro de Decisión) para este sitio."
+  },
+  "sh-4": {
+   "id": "sh-4",
+   "kind": "action",
+   "sourceId": "adeq-shannon",
+   "quote": "If you own a private well, live in or near the site boundaries, and have not had your well tested",
+   "en": "If you own a private well in or near this site and it has not been tested, contact ADEQ.",
+   "es": "Si tiene un pozo privado dentro o cerca de este sitio y no ha sido analizado, comuníquese con ADEQ."
+  },
+  "sb-1": {
+   "id": "sb-1",
+   "kind": "status",
+   "sourceId": "adeq-silverbell",
+   "quote": "The Silverbell Golf Course at 3200 N. Silverbell Road in northwest Tucson.",
+   "en": "The site is the Silverbell Golf Course at 3200 N. Silverbell Road in northwest Tucson, a former landfill.",
+   "es": "El sitio es el campo de golf Silverbell en 3200 N. Silverbell Road, en el noroeste de Tucson, un antiguo relleno sanitario."
+  },
+  "sb-2": {
+   "id": "sb-2",
+   "kind": "status",
+   "sourceId": "adeq-silverbell",
+   "quote": "Tetrachloroethene (PCE), trichloroethene (TCE), cis-1,2-dichloroethene (cis-1,2-DCE) and vinyl chloride",
+   "en": "The chemicals of concern are PCE, TCE, cis-1,2-DCE, and vinyl chloride.",
+   "es": "Los químicos de preocupación son PCE, TCE, cis-1,2-DCE y cloruro de vinilo."
+  },
+  "sb-3": {
+   "id": "sb-3",
+   "kind": "status",
+   "sourceId": "adeq-silverbell",
+   "quote": "The Groundwater Extraction and Treatment System (GETS) began full-time operation in April 2020.",
+   "en": "A groundwater pump-and-treat system has run full time since April 2020.",
+   "es": "Un sistema de extracción y tratamiento de agua subterránea funciona a tiempo completo desde abril de 2020."
+  },
+  "sb-4": {
+   "id": "sb-4",
+   "kind": "action",
+   "sourceId": "adeq-silverbell",
+   "quote": "If you own a private well, live in or near the site boundaries, and have not had your well tested, please contact ADEQ.",
+   "en": "If you own a private well in or near this site and it has not been tested, contact ADEQ.",
+   "es": "Si tiene un pozo privado dentro o cerca de este sitio y no ha sido analizado, comuníquese con ADEQ."
+  },
+  "lr-1": {
+   "id": "lr-1",
+   "kind": "status",
+   "sourceId": "adeq-los-reales",
+   "quote": "An active municipal solid waste landfill (approximately 283-acre waste footprint) in southeast Tucson",
+   "en": "This is an active city landfill in southeast Tucson with a waste area of about 283 acres.",
+   "es": "Este es un relleno sanitario municipal activo en el sureste de Tucson con un área de desechos de unos 283 acres."
+  },
+  "lr-2": {
+   "id": "lr-2",
+   "kind": "status",
+   "sourceId": "adeq-los-reales",
+   "quote": "Tetrachloroethene (PCE) and trichloroethene (TCE)",
+   "en": "The chemicals of concern are PCE and TCE.",
+   "es": "Los químicos de preocupación son PCE y TCE."
+  },
+  "lr-3": {
+   "id": "lr-3",
+   "kind": "action",
+   "sourceId": "adeq-los-reales",
+   "quote": "please contact City of Tucson Environmental Services at 520-791-3175",
+   "en": "Questions about this site go to City of Tucson Environmental Services at 520-791-3175.",
+   "es": "Las preguntas sobre este sitio van a Servicios Ambientales de la Ciudad de Tucson al 520-791-3175."
+  },
+  "sg-1": {
+   "id": "sg-1",
+   "kind": "status",
+   "sourceId": "adeq-stone-grant",
+   "quote": "Tetrachloroethene (PCE) in soil",
+   "en": "The chemical of concern is PCE (a dry-cleaning solvent) in soil.",
+   "es": "El químico de preocupación es PCE (un solvente de tintorería) en el suelo."
+  },
+  "sg-2": {
+   "id": "sg-2",
+   "kind": "status",
+   "sourceId": "adeq-stone-grant",
+   "quote": "The Final Remedy has been implemented at the Site.",
+   "en": "The final cleanup remedy has been carried out at this site.",
+   "es": "El remedio final de limpieza ya se llevó a cabo en este sitio."
+  },
+  "sg-3": {
+   "id": "sg-3",
+   "kind": "action",
+   "sourceId": "adeq-stone-grant",
+   "quote": "If you own a private well, live in or near the site boundaries, and have not had your well tested, please contact ADEQ.",
+   "en": "If you own a private well in or near this site and it has not been tested, contact ADEQ.",
+   "es": "Si tiene un pozo privado dentro o cerca de este sitio y no ha sido analizado, comuníquese con ADEQ."
+  }
+ },
+ "meta": {
+  "tiaa": {
+   "name": {
+    "en": "Tucson International Airport Area (Superfund)",
+    "es": "Área del Aeropuerto Internacional de Tucson (Superfund)"
+   },
+   "contaminants": [
+    "TCE",
+    "DCE",
+    "Chloroform",
+    "Chromium",
+    "1,4-Dioxane",
+    "PFAS"
+   ]
+  },
+  "tarp": {
+   "name": {
+    "en": "Tucson Airport Remediation Project (TARP)",
+    "es": "Proyecto de Remediación del Aeropuerto de Tucson (TARP)"
+   },
+   "contaminants": [
+    "TCE",
+    "1,4-Dioxane",
+    "PFAS"
+   ]
+  },
+  "aang": {
+   "name": {
+    "en": "162nd Wing, Arizona Air National Guard (TIAA)",
+    "es": "Ala 162, Guardia Nacional Aérea de Arizona (TIAA)"
+   },
+   "contaminants": [
+    "TCE",
+    "PFAS"
+   ]
+  },
+  "afp44": {
+   "name": {
+    "en": "Air Force Plant 44 / Raytheon (TIAA)",
+    "es": "Planta 44 de la Fuerza Aérea / Raytheon (TIAA)"
+   },
+   "contaminants": [
+    "TCE",
+    "1,4-Dioxane",
+    "Chromium",
+    "PFAS"
+   ]
+  },
+  "airport-e": {
+   "name": {
+    "en": "Airport Property, Zone E (TIAA)",
+    "es": "Propiedad del Aeropuerto, Zona E (TIAA)"
+   },
+   "contaminants": [
+    "TCE",
+    "1,4-Dioxane",
+    "PFAS"
+   ]
+  },
+  "texas-instruments": {
+   "name": {
+    "en": "Texas Instruments (former Burr-Brown) (TIAA)",
+    "es": "Texas Instruments (antes Burr-Brown) (TIAA)"
+   },
+   "contaminants": [
+    "TCE"
+   ]
+  },
+  "west-cap": {
+   "name": {
+    "en": "Former West-Cap property (TIAA)",
+    "es": "Antigua propiedad West-Cap (TIAA)"
+   },
+   "contaminants": [
+    "TCE"
+   ]
+  },
+  "west-plume-b": {
+   "name": {
+    "en": "West Plume B (TIAA)",
+    "es": "Pluma Oeste B (TIAA)"
+   },
+   "contaminants": [
+    "TCE",
+    "PFAS"
+   ]
+  },
+  "dmafb": {
+   "name": {
+    "en": "Davis-Monthan Air Force Base (PFAS)",
+    "es": "Base de la Fuerza Aérea Davis-Monthan (PFAS)"
+   },
+   "contaminants": [
+    "PFAS"
+   ]
+  },
+  "park-euclid": {
+   "name": {
+    "en": "Park-Euclid (WQARF)",
+    "es": "Park-Euclid (WQARF)"
+   },
+   "contaminants": [
+    "PCE",
+    "TCE",
+    "cis-1,2-DCE"
+   ]
+  },
+  "seventh-arizona": {
+   "name": {
+    "en": "7th Street & Arizona Avenue (WQARF)",
+    "es": "7th Street y Arizona Avenue (WQARF)"
+   },
+   "contaminants": [
+    "PCE",
+    "TCE",
+    "cis-1,2-DCE"
+   ]
+  },
+  "broadway-pantano": {
+   "name": {
+    "en": "Broadway-Pantano (WQARF)",
+    "es": "Broadway-Pantano (WQARF)"
+   },
+   "contaminants": [
+    "PCE",
+    "TCE",
+    "Arsenic",
+    "Cadmium",
+    "Lead"
+   ]
+  },
+  "miracle-mile": {
+   "name": {
+    "en": "Miracle Mile (WQARF)",
+    "es": "Miracle Mile (WQARF)"
+   },
+   "contaminants": [
+    "TCE",
+    "Chromium",
+    "Hexavalent chromium"
+   ]
+  },
+  "shannon": {
+   "name": {
+    "en": "Shannon Road / El Camino del Cerro (WQARF)",
+    "es": "Shannon Road / El Camino del Cerro (WQARF)"
+   },
+   "contaminants": [
+    "PCE",
+    "TCE",
+    "cis-1,2-DCE"
+   ]
+  },
+  "silverbell": {
+   "name": {
+    "en": "Silverbell Landfill (WQARF)",
+    "es": "Relleno Sanitario Silverbell (WQARF)"
+   },
+   "contaminants": [
+    "PCE",
+    "TCE",
+    "cis-1,2-DCE",
+    "Vinyl chloride"
+   ]
+  },
+  "los-reales": {
+   "name": {
+    "en": "Los Reales Landfill (WQARF)",
+    "es": "Relleno Sanitario Los Reales (WQARF)"
+   },
+   "contaminants": [
+    "PCE",
+    "TCE"
+   ]
+  },
+  "stone-grant": {
+   "name": {
+    "en": "Stone Avenue & Grant Road (WQARF)",
+    "es": "Stone Avenue y Grant Road (WQARF)"
+   },
+   "contaminants": [
+    "PCE"
+   ]
+  }
+ },
+ "points": [
+  {
+   "id": "aang-n",
+   "siteId": "aang",
+   "kind": "monitoring",
+   "lonlat": [
+    -110.951,
+    32.134
+   ],
+   "approximate": true,
+   "label": {
+    "en": "Air National Guard base — north boundary monitoring well",
+    "es": "Base de la Guardia Nacional Aérea — pozo de monitoreo del límite norte"
+   },
+   "chemical": "PFAS",
+   "value": "≈70× EPA advisory",
+   "sampled": "Jan–Mar 2018",
+   "sourceId": "star-aang-pfas"
+  },
+  {
+   "id": "aang-2",
+   "siteId": "aang",
+   "kind": "monitoring",
+   "lonlat": [
+    -110.945,
+    32.126
+   ],
+   "approximate": true,
+   "label": {
+    "en": "Air National Guard base — second monitoring well",
+    "es": "Base de la Guardia Nacional Aérea — segundo pozo de monitoreo"
+   },
+   "chemical": "PFAS",
+   "value": "≈30× EPA advisory (70 ppt)",
+   "sampled": "Jan–Mar 2018",
+   "sourceId": "star-aang-pfas"
+  },
+  {
+   "id": "pw13",
+   "siteId": "tiaa",
+   "kind": "private",
+   "lonlat": null,
+   "approximate": true,
+   "label": {
+    "en": "Private well PW-13 (location withheld)",
+    "es": "Pozo privado PW-13 (ubicación reservada)"
+   },
+   "chemical": "1,4-Dioxane",
+   "value": "2.3 µg/L max (CREG 0.35)",
+   "sampled": "2002–2014",
+   "sourceId": "adhs-pw13"
+  }
+ ],
+ "benchmarks": [
+  {
+   "chemical": "TCE",
+   "limit": "5 µg/L (ppb)",
+   "type": {
+    "en": "EPA drinking water limit (MCL)",
+    "es": "Límite de agua potable de la EPA (MCL)"
+   }
+  },
+  {
+   "chemical": "PCE",
+   "limit": "5 µg/L (ppb)",
+   "type": {
+    "en": "EPA drinking water limit (MCL)",
+    "es": "Límite de agua potable de la EPA (MCL)"
+   }
+  },
+  {
+   "chemical": "PFOA / PFOS",
+   "limit": "4 ng/L (ppt) each",
+   "type": {
+    "en": "EPA 2024 limit; compliance deadline under revision (2029–2031)",
+    "es": "Límite de la EPA 2024; plazo de cumplimiento en revisión (2029–2031)"
+   }
+  },
+  {
+   "chemical": "PFOA + PFOS",
+   "limit": "70 ng/L (ppt)",
+   "type": {
+    "en": "Former EPA health advisory (2016) used in older reports",
+    "es": "Antiguo aviso de salud de la EPA (2016) usado en informes anteriores"
+   }
+  },
+  {
+   "chemical": "1,4-Dioxane",
+   "limit": "0.35 µg/L",
+   "type": {
+    "en": "Cancer screening value (no federal MCL)",
+    "es": "Valor de detección de cáncer (sin MCL federal)"
+   }
+  },
+  {
+   "chemical": "Chromium (total)",
+   "limit": "100 µg/L",
+   "type": {
+    "en": "EPA drinking water limit (MCL)",
+    "es": "Límite de agua potable de la EPA (MCL)"
+   }
+  }
+ ]
+}
