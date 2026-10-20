@@ -4,6 +4,7 @@
 import { T, L, getLang } from "./i18n.js";
 import { $, esc } from "./util.js";
 import { AsciiWaves } from "./ascii-waves.js";
+import { TechText } from "./techtext.js";
 
 const MILE = 1609.34;
 const CONCERNS = {
@@ -44,6 +45,7 @@ const COPY = {
     txt: "What you want them to know", txtPh: "Many neighbors don't know if their wells were ever tested…", name: "Name", optional: "optional",
     next: "Continue", review: "Review comment", back: "Back", startOver: "Start over",
     need: { evidence: "Pick at least one fact to cite.", requests: "Choose at least one request.", loc: "Add cross streets or a neighborhood.", house: "Use cross streets instead of a house number." },
+    ready: "Ready to send", copied: "Copied ✓",
     stepOf: (i, n) => `Step ${i} of ${n}`, sendTo: "Send it to", windows: "Recent comment periods in Tucson", toggle: ["English", "Español"],
   },
   es: {
@@ -66,6 +68,7 @@ const COPY = {
     txt: "Lo que quiere que sepan", txtPh: "Muchos vecinos no saben si sus pozos fueron analizados…", name: "Nombre", optional: "opcional",
     next: "Continuar", review: "Revisar comentario", back: "Atrás", startOver: "Empezar de nuevo",
     need: { evidence: "Elija al menos un dato para citar.", requests: "Elija al menos una petición.", loc: "Agregue calles cercanas o un vecindario.", house: "Use calles cercanas en lugar de un número de casa." },
+    ready: "Listo para enviar", copied: "Copiado ✓",
     stepOf: (i, n) => `Paso ${i} de ${n}`, sendTo: "Envíelo a", windows: "Periodos de comentarios recientes en Tucson", toggle: ["English", "Español"],
   },
 };
@@ -187,10 +190,12 @@ function renderPane(animate) {
     body = `<div class="ff-grid">${f("w-loc", K.loc, K.locPh, C.loc)}${f("w-name", K.name, "", C.name, false, true)}${f("w-rel", K.rel, K.relPh, C.rel, true, true)}${f("w-txt", K.txt, K.txtPh, C.txt, true, true)}</div>`;
   } else {
     body = `<div class="review">
-      <div class="paper-col">
-        <div class="seg" role="group">${K.toggle.map((t, i) => `<button type="button" data-l="${i ? "es" : "en"}" aria-pressed="${C.lang === (i ? "es" : "en")}">${t}</button>`).join("")}</div>
-        <pre class="paper" id="letter" tabindex="0"></pre>
-        <div class="copy-row"><button type="button" class="hd-cta on-light" id="copy">${pillArrows()}</button><span class="small muted" id="copied" aria-live="polite"></span></div>
+      <div class="paper-col letter-panel" id="letter-panel">
+        <div class="lp-waves" id="lp-waves" aria-hidden="true"></div>
+        <div class="lp-top"><span class="lp-k"><i></i>${esc(K.ready)}</span>
+          <div class="seg dark" role="group">${K.toggle.map((t, i) => `<button type="button" data-l="${i ? "es" : "en"}" aria-pressed="${C.lang === (i ? "es" : "en")}">${t}</button>`).join("")}</div></div>
+        <pre class="paper" id="letter" tabindex="0" aria-live="off"></pre>
+        <div class="copy-row"><button type="button" class="hd-cta" id="copy">${pillArrows()}</button><span class="small" id="copied" aria-live="polite"></span></div>
       </div>
       <aside class="send-col">
         <div class="send-card"><p class="eyebrow">${K.sendTo}</p><p class="mono small selectable">ADEQ, Waste Programs Division<br>400 W. Congress St., Suite 433<br>Tucson, AZ 85701</p><p class="small muted">${T("whereBody")}</p></div>
@@ -200,7 +205,14 @@ function renderPane(animate) {
   pane.innerHTML = `<p class="wiz-count">${K.stepOf(C.step + 1, 5)}</p><h2 class="wiz-title">${esc(K.titles[C.step])}</h2><p class="wiz-sub">${esc(K.subs[C.step])}</p>${body}`;
   if (animate) { pane.classList.remove("enter"); void pane.offsetWidth; pane.classList.add("enter"); }
   bindPane();
-  if (C.step === 4) renderLetter();
+  if (C.step === 4) {
+    // The classic touches on the finished comment: tech-text title, ASCII waves, and the letter decoding in.
+    new TechText(pane.querySelector(".wiz-title"), { auto: false, clickKick: false, autoKick: 0 });
+    const smooth = (a, b, v) => { const t = Math.min(1, Math.max(0, (v - a) / (b - a))); return t * t * (3 - 2 * t); };
+    C.waves = new AsciiWaves($("lp-waves"), { color: "#dfe7e8", hasCursorInteraction: false, elementSize: 11, speed: 0.8,
+      mask: (x, y) => 0.04 + 0.6 * smooth(0.45, 1, x) * (1 - smooth(0.25, 1, y)) });
+    renderLetter();
+  }
   updateNav();
 }
 
@@ -217,9 +229,19 @@ function bindPane() {
   [["w-loc", "loc"], ["w-rel", "rel"], ["w-txt", "txt"], ["w-name", "name"]].forEach(([id, k]) => $(id)?.addEventListener("input", (e) => { C[k] = e.target.value; updateNav(); }));
   pane.querySelectorAll(".seg [data-l]").forEach((b) => b.addEventListener("click", () => { C.lang = b.dataset.l; pane.querySelectorAll(".seg [data-l]").forEach((x) => x.setAttribute("aria-pressed", x === b)); renderLetter(); }));
   $("copy")?.addEventListener("click", () => {
-    const text = $("letter").textContent;
-    const select = () => { const r = document.createRange(); r.selectNodeContents($("letter")); const s = getSelection(); s.removeAllRanges(); s.addRange(r); $("copied").textContent = T("copiedSel"); };
-    try { navigator.clipboard.writeText(text).then(() => ($("copied").textContent = T("copiedOk")), select); } catch (e) { select(); }
+    const text = C.letterText || $("letter").textContent;
+    finishDecode();
+    const done = (msg) => {
+      $("copied").textContent = msg;
+      pillText("copy", COPY[getLang()].copied);
+      // A burst in the waves and a flash on the panel, then back to calm.
+      const panel = $("letter-panel");
+      panel?.classList.remove("flash"); void panel?.offsetWidth; panel?.classList.add("flash");
+      if (C.waves) { Object.assign(C.waves.o, { speed: 3.2, intensity: 1.25 }); clearTimeout(C.calm); C.calm = setTimeout(() => C.waves && Object.assign(C.waves.o, { speed: 0.8, intensity: 1 }), 1400); }
+      clearTimeout(C.reset); C.reset = setTimeout(() => pillText("copy", T("copy")), 2600);
+    };
+    const select = () => { const r = document.createRange(); r.selectNodeContents($("letter")); const s = getSelection(); s.removeAllRanges(); s.addRange(r); done(T("copiedSel")); };
+    try { navigator.clipboard.writeText(text).then(() => done(T("copiedOk")), select); } catch (e) { select(); }
   });
   if ($("windows")) {
     const civic = S.D.sites.flatMap((s) => s.facts.filter((f) => f.kind === "civic" && f.quote.startsWith("Dates")).map((f) => ({ s, f })));
@@ -250,7 +272,27 @@ function renderLetter() {
   const reqs = [...C.requests].map((r, n) => `  ${n + 1}. ${REQUESTS[r][i]}`).join("\n");
   const signer = name || (l === "en" ? "[Your name]" : "[Su nombre]");
   const own = txt ? `\n\n${txt}` : "";
-  $("letter").textContent = l === "en"
+  C.letterText = l === "en"
     ? `${date}\n\nTo: Arizona Department of Environmental Quality, Waste Programs Division\nRe: Public comment on the proposed remedial action plan for ${site.name.en}\n\nI am submitting this formal public comment regarding ${CONCERNS[C.concern][0]} at the ${site.name.en} site.${rel ? ` ${rel}` : ""} My concern relates to the area ${loc}.${own}\n\nEvidence from the agency's own records:\n${evidence}\n\nSpecific requests:\n${reqs}\n\nUnder A.A.C. R18-16-410, the Record of Decision must include a comprehensive responsiveness summary regarding all comments received on the proposed remedial action plan. I ask that this comment and ADEQ's response be included in that summary.\n\nRespectfully,\n${signer}`
     : `${date}\n\nPara: Departamento de Calidad Ambiental de Arizona (ADEQ), División de Programas de Residuos\nAsunto: Comentario público sobre el plan de acción de remediación propuesto para ${site.name.es}\n\nPresento este comentario público formal sobre ${CONCERNS[C.concern][1]} en el sitio ${site.name.es}.${rel ? ` ${rel}` : ""} Mi preocupación se refiere al área ${loc}.${own}\n\nEvidencia de los propios registros de la agencia:\n${evidence}\n\nPeticiones específicas:\n${reqs}\n\nSegún A.A.C. R18-16-410, el Registro de Decisión debe incluir un resumen completo de respuestas a todos los comentarios recibidos sobre el plan de acción de remediación propuesto. Solicito que este comentario y la respuesta de ADEQ se incluyan en ese resumen.\n\nAtentamente,\n${signer}`;
+  decode($("letter"), C.letterText);
+}
+
+/* The letter "decodes" in: a front of ASCII glyphs runs ahead of the final text. */
+const GLYPHS = " .:-+*=%@#";
+let decodeRaf = 0, decodeEl = null, decodeText = "";
+function finishDecode() { cancelAnimationFrame(decodeRaf); decodeRaf = 0; if (decodeEl) decodeEl.textContent = decodeText; }
+function decode(el, text) {
+  finishDecode();
+  decodeEl = el; decodeText = text;
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) { el.textContent = text; return; }
+  const n = text.length, front = 28, ms = Math.min(1600, 500 + n * 0.9), t0 = performance.now();
+  const step = (now) => {
+    const u = Math.min(1, (now - t0) / ms), shown = Math.floor(u * (n + front));
+    let out = text.slice(0, Math.max(0, shown - front));
+    for (let i = Math.max(0, shown - front); i < Math.min(n, shown); i++) { const ch = text[i]; out += ch === "\n" || ch === " " ? ch : GLYPHS[1 + ((i * 7 + (now / 40) | 0) % (GLYPHS.length - 1))]; }
+    el.textContent = out;
+    if (u < 1) decodeRaf = requestAnimationFrame(step); else { decodeRaf = 0; el.textContent = text; }
+  };
+  decodeRaf = requestAnimationFrame(step);
 }

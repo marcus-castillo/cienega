@@ -582,6 +582,26 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .sum-link a { color: var(--muted); }
 .sum-all { margin-top: 6px; }
 
+/* Say Something review: the finished comment on a dark panel with the classic effects. */
+.letter-panel { position: relative; overflow: hidden; isolation: isolate; background: #0d1417; color: #e6ecec; padding: 18px 20px 20px; gap: 14px;
+  transition: box-shadow 0.4s ease; }
+.letter-panel.flash { animation: lp-flash 1.1s ease; }
+@keyframes lp-flash { 0% { box-shadow: 0 0 0 0 rgba(230,236,236,0.0); } 15% { box-shadow: 0 0 0 3px rgba(230,236,236,0.9); } 100% { box-shadow: 0 0 0 0 rgba(230,236,236,0); } }
+.lp-waves { position: absolute; left: 0; right: 0; top: 0; height: 200px; z-index: -1; pointer-events: none; }
+.lp-waves canvas { display: block; }
+.lp-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.lp-k { display: inline-flex; align-items: center; gap: 8px; font: 500 0.72rem var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: #9aa7a9; }
+.lp-k i { width: 8px; height: 8px; background: #e6ecec; animation: rpulse 1.6s ease-in-out infinite; }
+.seg.dark { background: #1a252a; }
+.seg.dark button { color: #9aa7a9; }
+.seg.dark button[aria-pressed="true"] { background: #e6ecec; color: #0d1417; box-shadow: none; }
+.letter-panel .paper { background: rgba(13, 20, 23, 0.82); color: #e6ecec; border: 1px solid #263136; animation: none; min-height: 320px;
+  scrollbar-color: #9aa7a9 #0d1417; }
+.letter-panel .paper::-webkit-scrollbar-track { background: #0d1417; }
+.letter-panel .paper::-webkit-scrollbar-thumb { background: #9aa7a9; border-color: #0d1417; }
+.letter-panel .hd-cta { background: transparent; }
+.letter-panel #copied { color: #9aa7a9; }
+
 /* Stats */
 .stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; margin: 0; border-top: 1px solid var(--ink); }
 .stats > div { padding: var(--s4) var(--s4) var(--s5) 0; border-bottom: 1px solid var(--line); }
