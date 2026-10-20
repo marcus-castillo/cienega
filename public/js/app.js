@@ -195,8 +195,11 @@ function focusSite(id) {
   if (!site) return;
   state.map.fit(bboxOf(site.polygons), 60);
   state.map.select([id]);
-  const g = document.querySelector(`.group[data-site="${id}"]`);
-  if (g && state.view === "check") g.scrollIntoView({ behavior: "smooth", block: "start" });
+  const g = document.querySelector(`.sum-site[data-site="${id}"]`);
+  if (g && state.view === "check") {
+    SUM.open.add(id); g.dataset.open = "true"; g.querySelector(".sum-h")?.setAttribute("aria-expanded", "true");
+    g.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
 }
 
 /* Summary: simulated AI draft → guardrail → only verified sentences. */
@@ -227,26 +230,71 @@ function highlight(text, quote) {
   return (start ? "… " : "") + esc(flat.slice(start, i)) + "<mark>" + esc(flat.slice(i, i + nq.length)) + "</mark>" + esc(flat.slice(i + nq.length, end)) + (end < flat.length ? " …" : "");
 }
 
+// The summary is condensed into one expandable card per site. Inside, sentences are grouped by topic
+// ("Key points" first) and each one can reveal the exact government quote it rests on.
+const SUM = { open: new Set(), topic: {}, both: false, key: "" };
+const TOPICS = [["key", "Key points", "Lo esencial"], ["health", "Health", "Salud"], ["action", "What you can do", "Qué puede hacer"], ["status", "Background", "Contexto"], ["civic", "Public input", "Participación"]];
+const RANK = { health: 0, action: 1, civic: 2, status: 3 };
 function renderSummary() {
   const drafts = draftClaims();
   const res = verifyClaimGrounding(drafts, state.D.chunks);
   state.verifiedClaims = res.claims;
+  const es = getLang() === "es", lang = es ? "es" : "en", other = es ? "en" : "es";
   $("summary-block").hidden = !state.nearby.length;
-  $("tally").innerHTML = `<span>${drafts.length} ${T("drafted")}</span><span>${res.claims.length} ${T("shown")}</span><span>${res.rejected.length} ${T("removed")}</span>`;
-  const groups = state.nearby.map(({ site }) => ({ site, claims: res.claims.filter((c) => c.siteId === site.id) }));
-  $("claims").innerHTML = `<div class="colhead"><span>English</span><span>Español</span></div>` + groups.map(({ site, claims }) => `
-    <div class="group" data-site="${site.id}">
-      <h3>${esc(L(site.name))} <a href="${esc(site.programUrl)}" target="_blank" rel="noopener">${esc(site.program)} ↗</a></h3>
-      ${claims.length ? claims.map((c) => {
-        const src = state.D.sources[c._chunk.documentId];
-        return `<div class="claim ${c.kind === "action" ? "action" : ""}">
-          <p lang="en">${esc(c.en)}</p><p lang="es">${esc(c.es)}</p>
-          <div class="v"><button class="vbtn" data-c="${c.id}" aria-expanded="false">${T("verified")} · ${T("showSource")}</button></div>
-          <blockquote class="quote" id="q-${c.id}" hidden>${highlight(c._chunk.text, c.citationSource)}
-            <cite><a href="${esc(src.url)}${c._chunk.page ? `#page=${c._chunk.page}` : ""}" target="_blank" rel="noopener">${esc(src.title)}</a> — ${esc(src.publisher)}${c._chunk.page ? ` · ${T("page")} ${c._chunk.page}` : ""}</cite>
-          </blockquote></div>`;
-      }).join("") : `<p class="small muted" style="padding:12px 0">${T("noFacts")} <a href="${esc(site.programUrl)}" target="_blank" rel="noopener">↗</a></p>`}
-    </div>`).join("");
+  $("tally").innerHTML = `<span class="tchip on">✓ ${res.claims.length} ${T("shown")}</span><span class="tchip">✕ ${res.rejected.length} ${T("removed")}</span>`;
+  // A new place opens its nearest site; the reader's own open/closed choices stick after that.
+  const key = state.nearby.map((n) => n.site.id).join(",");
+  if (key !== SUM.key) { SUM.key = key; SUM.open = new Set(state.nearby[0] ? [state.nearby[0].site.id] : []); SUM.topic = {}; }
+  const dist = (d) => (d === 0 ? T("inside") : es ? `a ${(d / 1000).toFixed(1)} km` : `${(d / MILE).toFixed(1)} mi`);
+  const claimHTML = (c) => {
+    const src = state.D.sources[c._chunk.documentId];
+    return `<li class="sc ${c.kind === "action" ? "action" : ""}">
+      <p lang="${lang}">${esc(c[lang] || c.en)}</p>${SUM.both && c[other] ? `<p lang="${other}" class="sc-alt">${esc(c[other])}</p>` : ""}
+      <button type="button" class="vbtn" data-c="${c.id}" aria-expanded="false">${T("verified")} · ${T("showSource")}</button>
+      <blockquote class="quote" id="q-${c.id}" hidden>${highlight(c._chunk.text, c.citationSource)}
+        <cite><a href="${esc(src.url)}${c._chunk.page ? `#page=${c._chunk.page}` : ""}" target="_blank" rel="noopener">${esc(src.title)}</a> · ${esc(src.publisher)}${c._chunk.page ? ` · ${T("page")} ${c._chunk.page}` : ""}</cite>
+      </blockquote></li>`;
+  };
+  const cards = state.nearby.map(({ site, d }) => {
+    const claims = res.claims.filter((c) => c.siteId === site.id).map((c) => ({ ...c, kind: c.kind || "status" }));
+    const sorted = [...claims].sort((a, b) => (RANK[a.kind] ?? 3) - (RANK[b.kind] ?? 3));
+    const by = (k) => (k === "key" ? sorted.slice(0, 3) : claims.filter((c) => c.kind === k));
+    const topics = TOPICS.filter(([k]) => k === "key" || by(k).length);
+    const t = topics.some(([k]) => k === SUM.topic[site.id]) ? SUM.topic[site.id] : "key";
+    const open = SUM.open.has(site.id);
+    const lead = sorted[0];
+    return `<section class="fold sum-site" data-site="${site.id}" data-open="${open}">
+      <button type="button" class="sum-h" aria-expanded="${open}">
+        <span class="sum-name">${esc(L(site.name))}</span>
+        <span class="sum-meta">${esc(dist(d))} · ${esc(site.program)} · ${claims.length} ${es ? "datos verificados" : "verified facts"}</span>
+        <span class="sum-lead">${lead ? esc(lead[lang] || lead.en) : esc(T("noFacts"))}</span>
+        <span class="fold-i" aria-hidden="true"></span>
+      </button>
+      <div class="fold-b"><div class="fold-in"><div class="sum-body">
+        ${claims.length ? `<div class="sum-tabs" role="tablist">${topics.map(([k, en, esl]) => `<button type="button" role="tab" data-t="${k}" aria-selected="${k === t}">${esc(es ? esl : en)}<span>${by(k).length}</span></button>`).join("")}</div>
+        <ul class="sum-list">${by(t).map(claimHTML).join("")}</ul>
+        ${t === "key" && claims.length > 3 ? `<button type="button" class="link-btn sum-all" data-t="status">${es ? `Ver los ${claims.length} datos por tema` : `See all ${claims.length} facts by topic`}</button>` : ""}`
+        : `<p class="small muted">${T("noFacts")}</p>`}
+        <p class="sum-link"><a href="${esc(site.programUrl)}" target="_blank" rel="noopener">${esc(site.program)} ↗</a></p>
+      </div></div></div>
+    </section>`;
+  }).join("");
+  $("claims").innerHTML = `<div class="sum-tools"><span class="small muted">${es ? "Toque un sitio para ver sus datos." : "Tap a site to see its facts."}</span>
+    <label class="check small"><input type="checkbox" id="sum-both" ${SUM.both ? "checked" : ""}> ${es ? "Mostrar también en inglés" : "Also show in Spanish"}</label></div>${cards}`;
+  $("sum-both").addEventListener("change", (e) => { SUM.both = e.target.checked; renderSummary(); });
+  $("claims").querySelectorAll(".sum-site").forEach((card) => {
+    const id = card.dataset.site;
+    card.querySelector(".sum-h").addEventListener("click", () => {
+      const open = card.dataset.open !== "true";
+      card.dataset.open = open; card.querySelector(".sum-h").setAttribute("aria-expanded", open);
+      open ? SUM.open.add(id) : SUM.open.delete(id);
+    });
+    card.querySelectorAll(".sum-tabs button, .sum-all").forEach((b) => b.addEventListener("click", () => {
+      SUM.topic[id] = b.classList.contains("sum-all") ? (card.querySelector('.sum-tabs [data-t="health"]') ? "health" : "status") : b.dataset.t;
+      renderSummary();
+      $("claims").querySelector(`.sum-site[data-site="${id}"] .sum-tabs [aria-selected="true"]`)?.focus();
+    }));
+  });
   $("claims").querySelectorAll(".vbtn").forEach((b) => b.addEventListener("click", () => {
     const q = $("q-" + b.dataset.c), open = q.hidden;
     q.hidden = !open; b.setAttribute("aria-expanded", open);

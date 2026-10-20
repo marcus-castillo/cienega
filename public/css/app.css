@@ -550,6 +550,38 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .viz-table-in::-webkit-scrollbar-thumb, .code-wrap .code::-webkit-scrollbar-thumb { background: #9aa7a9; border: 2px solid #0d1417; }
 .viz-table-in::-webkit-scrollbar-corner, .code-wrap .code::-webkit-scrollbar-corner { background: #0d1417; }
 
+/* Plain-language summary: one expandable card per site, sentences grouped by topic. */
+.tally { gap: 6px; }
+.tchip { border: 1px solid var(--line); padding: 3px 9px; font: 0.76rem var(--mono); }
+.tchip.on { background: var(--ink); color: #fff; border-color: var(--ink); }
+.sum-tools { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 16px; margin: 4px 0 6px; }
+.sum-site { margin-top: 10px; border: 1px solid #e3e3e3; background: #fff; transition: border-color 0.25s ease, box-shadow 0.25s ease; }
+.sum-site[data-open="true"] { border-color: var(--ink); box-shadow: 0 8px 24px -16px rgba(0,0,0,0.25); }
+.sum-h { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "name icon" "meta icon" "lead icon"; gap: 4px 16px; width: 100%; padding: 16px 20px; border: 0; background: none; text-align: left; cursor: pointer; font: inherit; color: var(--ink); }
+.sum-h:hover { background: #fafafa; }
+.sum-name { grid-area: name; font-weight: 500; font-size: 1.05rem; }
+.sum-meta { grid-area: meta; font: 0.76rem var(--mono); color: var(--muted); }
+.sum-lead { grid-area: lead; margin-top: 4px; color: var(--ink-2); font-size: 0.94rem; line-height: 1.5; max-width: 80ch; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; transition: opacity 0.2s ease; }
+.sum-site[data-open="true"] .sum-lead { display: none; }
+.sum-h .fold-i { grid-area: icon; align-self: center; }
+.sum-body { padding: 0 20px 18px; border-top: 1px solid #efefef; }
+.sum-tabs { display: flex; flex-wrap: wrap; gap: 6px; padding: 14px 0 6px; }
+.sum-tabs button { display: inline-flex; align-items: center; gap: 8px; border: 1px solid #dcdcdc; background: #fff; padding: 6px 12px; cursor: pointer; font: inherit; font-size: 0.86rem; color: var(--ink-2); }
+.sum-tabs button span { font: 0.7rem var(--mono); color: var(--muted); }
+.sum-tabs button:hover { border-color: var(--ink); }
+.sum-tabs button[aria-selected="true"] { background: #0d1417; color: #e6ecec; border-color: #0d1417; }
+.sum-tabs button[aria-selected="true"] span { color: #9aa7a9; }
+.sum-list { list-style: none; margin: 0; padding: 0; animation: wiz-in 0.35s cubic-bezier(0.23, 1, 0.32, 1); }
+.sc { padding: 12px 0; border-bottom: 1px solid #f0f0f0; display: grid; gap: 4px; }
+.sc:last-child { border-bottom: 0; }
+.sc p { margin: 0; line-height: 1.55; max-width: 80ch; }
+.sc.action p:first-child { font-weight: 500; }
+.sc .sc-alt { color: var(--muted); font-size: 0.9rem; }
+.sc .vbtn { justify-self: start; }
+.sum-link { margin: 10px 0 0; font: 0.78rem var(--mono); }
+.sum-link a { color: var(--muted); }
+.sum-all { margin-top: 6px; }
+
 /* Stats */
 .stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; margin: 0; border-top: 1px solid var(--ink); }
 .stats > div { padding: var(--s4) var(--s4) var(--s5) 0; border-bottom: 1px solid var(--line); }
