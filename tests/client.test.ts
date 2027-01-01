@@ -46,45 +46,6 @@ describe("on-device geocoder (Pima County address ranges)", () => {
   });
 });
 
-describe("area report: every sentence must rest on its citation", () => {
-  let rep: any, ev: any;
-  beforeAll(async () => {
-    rep = await import("../public/js/report.js");
-    const cell = geoMod.toPrivacyCell(geo.search("3601 S 6th Ave").lonlat);
-    const nearby = D.sites.map((site: any) => ({ site, d: geoMod.distToPolygons(cell.center, site.polygons) })).filter((n: any) => n.d <= 3219).sort((a: any, b: any) => a.d - b.d);
-    const drafts = nearby.flatMap(({ site }: any) => site.facts.map((f: any) => ({ id: f.id, siteId: site.id, en: f.en, es: f.es, citationSource: f.quote })));
-    const state = { D, cell, nearby, provider: { name: "Tucson Water", pwsid: D.basemap.tucsonWaterPwsid }, verifiedClaims: jsGuard.verifyClaimGrounding(drafts, D.chunks).claims };
-    ev = rep.buildEvidence(state, { ucmrSummary: () => null });
-  });
-
-  it("builds numbered evidence with a source for each item", () => {
-    expect(ev.items.length).toBeGreaterThan(5);
-    ev.items.forEach((it: any, i: number) => { expect(it.n).toBe(i + 1); expect(it.source.url).toMatch(/^https:\/\//); });
-    expect(ev.items.some((it: any) => it.kind === "quote")).toBe(true);
-  });
-
-  it("the offline report passes its own check, sentence for sentence", () => {
-    const paras = rep.composeOffline(ev);
-    const flat = paras.flat();
-    const { kept, removed } = rep.verifyReport(flat, ev.items);
-    expect(removed).toEqual([]);
-    expect(kept.length).toBe(flat.length);
-  });
-
-  it("removes sentences with invented quotes, wrong numbers, or no citation", () => {
-    const wells = ev.items[ev.items.length - 1];
-    const ok = { en: "Many registered wells are nearby.", es: "Hay muchos pozos registrados cerca.", cite: [wells.n], support: wells.text.slice(0, 40) };
-    const { kept, removed } = rep.verifyReport([
-      ok,
-      { ...ok, en: "There are 9999 wells nearby.", es: "Hay 9999 pozos cerca." },
-      { ...ok, support: "the groundwater here is completely clean" },
-      { ...ok, cite: [999] },
-    ], ev.items);
-    expect(kept.length).toBe(1);
-    expect(removed.map((r: any) => r.reason)).toEqual(["number", "support", "cite"]);
-  });
-});
-
 describe("browser guardrail matches the server guardrail", () => {
   const cases = [
     { id: "a", en: "In 1981, EPA and the City of Tucson found unsafe levels of TCE in several city wells.", es: "",

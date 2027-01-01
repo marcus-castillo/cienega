@@ -13,7 +13,7 @@ import { AsciiWaves } from "./ascii-waves.js";
 import { renderPlaces } from "./places.js";
 import { DataTable } from "./datatable.js";
 import { bars, setChartSource, setChartLabels } from "./charts.js";
-import { renderReport } from "./report.js";
+import { renderTerms } from "./terms.js";
 
 const NEAR_M = 3219; // 2 miles
 const MILE = 1609.34;
@@ -45,10 +45,11 @@ function setLang(l) {
   renderData(state);
   renderHow(state);
   renderSources();
+  renderTerms();
 }
 
 /* ---------------- routing ---------------- */
-const VIEWS = ["home", "check", "data", "say", "how", "sources"];
+const VIEWS = ["home", "check", "data", "say", "how", "sources", "terms"];
 function route() {
   const v = location.hash.replace("#", "") || "home";
   const view = VIEWS.includes(v) ? v : "home";
@@ -124,27 +125,8 @@ export function locate(query, { silent = false } = {}) {
   renderCheck();
   renderSay(state);
   renderHow(state);
-  fetchLiveSummary();
   if (!silent && state.view !== "check") location.hash = "check";
   return true;
-}
-
-/**
- * When the app is served by the Next.js backend with Supabase + AI keys configured, /api/summary returns
- * freshly generated claims (already verified server-side). They are verified again here before display.
- * In the static build (no backend) the request simply fails and the curated, quote-backed claims are used.
- */
-async function fetchLiveSummary() {
-  const siteIds = state.nearby.map((n) => n.site.id).sort();
-  if (!siteIds.length) return;
-  try {
-    const r = await fetch("api/summary", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ siteIds, lang: getLang() }) });
-    if (!r.ok) return;
-    const j = await r.json();
-    if (j.mode !== "live" || !j.claims?.length) return;
-    state.live = { siteIds: siteIds.join(","), claims: j.claims };
-    renderSummary();
-  } catch (e) { /* static hosting: no backend */ }
 }
 
 /** Frame the privacy square together with the closest one or two sites. */
@@ -187,7 +169,6 @@ function renderCheck() {
   renderViolations();
   renderGround();
   renderLevels();
-  renderReport(state, { ucmrSummary });
 }
 
 function focusSite(id) {
@@ -516,7 +497,7 @@ async function boot() {
   let t;
   $("addr").addEventListener("input", () => { clearTimeout(t); t = setTimeout(() => { $("addr-suggest").innerHTML = state.geo.suggest($("addr").value).map((s) => `<option value="${esc(s)}">`).join(""); }, 120); });
 
-  renderHome(); renderChips(); renderLegend(); renderSources();
+  renderHome(); renderChips(); renderLegend(); renderSources(); renderTerms();
   initSay(state); initData(state); initHow(state);
   $("addr").value = SAMPLES[0];
   $("home-addr").value = "";

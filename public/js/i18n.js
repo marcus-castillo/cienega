@@ -200,7 +200,9 @@ export const STRINGS = {
   sourcesBody: ["Every dataset and document Cienega uses, with record counts. Data retrieved October 18, 2026.", "Cada conjunto de datos y documento que usa Cienega, con el número de registros. Datos obtenidos el 18 de octubre de 2026."],
   datasets: ["Datasets", "Conjuntos de datos"], documents: ["Documents", "Documentos"], pages: ["pages", "páginas"], passages: ["passages", "pasajes"],
   notes: ["Notes on accuracy", "Notas sobre exactitud"],
-  footer: ["Open source (MIT). Public information, not medical or legal advice. Spanish text should be reviewed with community partners before public launch.", "Código abierto (MIT). Información pública, no consejo médico ni legal. El texto en español debe revisarse con socios comunitarios antes del lanzamiento público."],
+  footer: ["Open source (MIT). Public information, not medical or legal advice. Not affiliated with any government agency.", "Código abierto (MIT). Información pública, no consejo médico ni legal. Sin afiliación con ninguna agencia de gobierno."],
+  footTerms: ["Terms & disclaimer", "Términos y aviso legal"],
+  footFix: ["Report an error", "Reportar un error"],
 };
 
 let lang = "en";

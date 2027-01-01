@@ -9,6 +9,9 @@
 <title>Cienega</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="Open-source, bilingual groundwater information and civic comment tools for Tucson, Arizona.">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap">
@@ -126,28 +129,6 @@
         <div class="answer" id="answer"></div>
       </aside>
     </div>
-
-    <section class="report" id="report" aria-labelledby="report-title">
-      <div class="report-waves" id="report-waves" aria-hidden="true"></div>
-      <div class="head">
-        <div>
-          <p class="eyebrow" data-i-report="eyebrow"></p>
-          <h2 id="report-title" data-i-report="title"></h2>
-          <p class="small muted" data-i-report="note"></p>
-        </div>
-        <div class="report-actions">
-          <span class="report-status small" id="report-status" aria-live="polite"></span>
-          <button type="button" class="hd-cta report-btn" id="report-ai" hidden><svg viewBox="0 0 24 24" class="arr-2" aria-hidden="true"><path d="M16.1716 10.9999L10.8076 5.63589L12.2218 4.22168L20 11.9999L12.2218 19.778L10.8076 18.3638L16.1716 12.9999H4V10.9999H16.1716Z"></path></svg><span class="text"></span><span class="circle" aria-hidden="true"></span><svg viewBox="0 0 24 24" class="arr-1" aria-hidden="true"><path d="M16.1716 10.9999L10.8076 5.63589L12.2218 4.22168L20 11.9999L12.2218 19.778L10.8076 18.3638L16.1716 12.9999H4V10.9999H16.1716Z"></path></svg></button>
-        </div>
-      </div>
-      <div class="report-body" id="report-body" hidden></div>
-      <h3 class="report-refs-h" id="report-refs-h" data-i-report="sources" hidden></h3>
-      <ol class="report-refs" id="report-refs"></ol>
-      <details class="log" id="report-log" hidden>
-        <summary data-i-report="removedT"></summary>
-        <div id="report-removed"></div>
-      </details>
-    </section>
 
     <section class="block" id="summary-block">
       <div class="head">
@@ -353,9 +334,13 @@
       </section>
     </div>
   </section>
+  <!-- TERMS -->
+  <section id="v-terms" class="view" hidden>
+    <article class="terms" id="terms"></article>
+  </section>
 </main>
 
-<footer class="foot"><div class="wrap"><p data-i="footer"></p></div></footer>
+<footer class="foot"><div class="wrap"><p><span data-i="footer"></span> <a href="#terms" data-nav="terms" data-i="footTerms"></a> · <a href="https://github.com/marcus-castillo/cienega/issues" target="_blank" rel="noopener" data-i="footFix"></a></p></div></footer>
 
 <div id="map-host" hidden><div id="map" class="map"></div></div>
 

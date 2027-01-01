@@ -11,7 +11,7 @@ residents write **formal public comments** that cite the agencies' own records.
 | | |
 |---|---|
 | **Landing page** | ASCII-wave hero, live record counts, an overview map, and "Key locations": 12 cleanup sites drawn as dot-matrix plates from their official boundaries; each opens the map at a real street address on the site |
-| **Check my water** | On-device address search, nearby sites, likely water provider, a verified EN/ES summary, an on-demand AI area report with numbered in-text citations (every sentence re-checked against its source), nearby wells and groundwater samples, drinking-water tests and violations for your provider |
+| **Check my water** | On-device address search, nearby sites, likely water provider, a verified EN/ES summary, nearby wells and groundwater samples, drinking-water tests and violations for your provider |
 | **Data** | An overview of all 77,671 records plus one tab per dataset: plain-language explainer, technical details, two descriptive charts each (zoom, table view, high-res PNG/SVG download), a collapsible sortable records table, and full-text search across 2,514 report passages |
 | **Say Something** | A five-step guided flow (site → concern & cited facts → requests → your words → review) that produces a formal EN/ES public comment |
 | **How it works** | Four chapters: the pipeline diagram, the guardrail rules and code, a live "try to fool it" playground, and exactly what leaves the device |
@@ -72,7 +72,7 @@ automatically.
 ```bash
 npm install
 npm run dev            # http://localhost:3000
-npm test               # 33 tests
+npm test               # 30 tests
 ```
 
 With no keys it runs in **offline mode**, using the curated facts. For **live mode**, copy
@@ -88,7 +88,7 @@ With no keys it runs in **offline mode**, using the curated facts. For **live mo
   and the health-based flag come directly from EPA.
 - Spanish text should be reviewed with community partners before public launch.
 
-The home-page hero background is an original canvas ASCII-waves effect (`public/js/ascii-waves.js`); its options mirror React Bits Pro's Ascii Waves so it can be swapped for that component in a React port. Animated headings use a vanilla-JS port of TechText by David Haz ([React Bits](https://reactbits.dev), MIT + Commons Clause), in `public/js/techtext.js`.
+The home-page hero background is an original canvas ASCII-waves effect (`public/js/ascii-waves.js`); its options mirror React Bits Pro's Ascii Waves so it can be swapped for that component in a React port. Animated headings use a vanilla-JS port of TechText by David Haz ([React Bits](https://reactbits.dev), MIT + Commons Clause), in `public/js/techtext.js`. The animated pill buttons are adapted from a button by gharsh11032000 on [Uiverse.io](https://uiverse.io) (MIT), restyled in black and white. The sortable data tables follow the "data-table-08" component pattern, ported to vanilla JS in `public/js/datatable.js`.
 
 MIT licensed. MapLibre GL JS is BSD-3 (see `public/vendor/MAPLIBRE-LICENSE.txt`). Map label fonts are
 Noto Sans (OFL), packaged by Protomaps. Public information, not medical or legal advice.
